@@ -1,30 +1,8 @@
-## Show Order
+## Introduction
 
-```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
 
-$client  = new Client($refeshToken);
-$service = new FetchOrderService($client);
 
-$order = $service->find(1);
-
-$createdAt     = $order->createdAt();
-$deletedAt     = $order->deletedAt();
-$id            = $order->id();
-$invoiceNumber = $order->invoiceNumber();
-$isFirst       = $order->isFirst();
-$isHidden      = $order->isHidden();
-$invoiceStatus = $order->invoiceStatus();
-$mode          = $order->mode();
-$reference     = $order->reference();
-$source        = $order->source();
-$subtotal      = $order->subtotal()->value();
-$total         = $order->total()->value();
-$updatedAt     = $order->updatedAt()->value();
-```
-
-### Relationships
+## Relationships
 
 All possible relationships:
 ```php
@@ -139,6 +117,32 @@ $tax->rate()->percentage()
 $item = $order->items()[0];
 $itemTaxValue      = $item->tax()->amount()->value();
 $itemTaxPercentage = $item->tax()->rate()->percentage();
+```
+
+## Show Order
+
+```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\FetchOrderService;
+
+$client  = new Client($refeshToken);
+$service = new FetchOrderService($client);
+
+$order = $service->find(1);
+
+$createdAt     = $order->createdAt();
+$deletedAt     = $order->deletedAt();
+$id            = $order->id();
+$invoiceNumber = $order->invoiceNumber();
+$isFirst       = $order->isFirst();
+$isHidden      = $order->isHidden();
+$invoiceStatus = $order->invoiceStatus();
+$mode          = $order->mode();
+$reference     = $order->reference();
+$source        = $order->source();
+$subtotal      = $order->subtotal()->value();
+$total         = $order->total()->value();
+$updatedAt     = $order->updatedAt()->value();
 ```
 
 ## Index Orders
