@@ -40,9 +40,7 @@ $service = new FetchOrderService($client);
 $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
 ```
 
-### Filter Orders
-
-// todo
+### Filter Orders :construction:
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -169,9 +167,7 @@ $order = $service->update($orderId, function(Order $order) {
 })
 ```
 
-## Delete Order (todo)
-
-// todo
+## Delete Order :construction:
 
 ```php
 use \PlugAndPay\Sdk\Entity\Order;
@@ -188,7 +184,6 @@ $service->delete($orderId)
 
 ## Extra Information
 
-All possible relationships:
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
 
