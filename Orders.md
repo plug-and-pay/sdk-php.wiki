@@ -27,7 +27,7 @@ $updatedAt     = $order->updatedAt()->value();
 ```
 
 ## Index Orders
-When retrieving multiple orders, you can load the same relations as in [Show Orders](#extra-information). You can also specify filter parameters.
+When retrieving multiple orders, to load more information see [Extra Information](#extra-information). You can also specify filter parameters.
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -85,7 +85,7 @@ $orders = $service->get(function(OrderFilter $filter) {
 ```
 
 ## Create Order
-When creating an order, you can load the same relations as in [Show Orders](#extra-information).
+When creating an order, to load more information see [Extra Information](#extra-information).
 
 ```php
 use \PlugAndPay\Sdk\Entity\Address;
@@ -144,7 +144,7 @@ $orderId = $order->id();
 ```
 
 ## Update Order
-When creating an order, you can load the same relations as in [Show Orders](#extra-information).
+When creating an order, to load more information see [Extra Information](#extra-information).
 
 ```php
 use \PlugAndPay\Sdk\Entity\Order;
