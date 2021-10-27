@@ -26,16 +26,17 @@ $updatedAt     = $order->updatedAt()->value();
 
 ## Include Extra Information
 
-All possible relationships:
+All possible extra information:
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
 $service
     ->include(
-        \PlugAndPay\Sdk\Enum\OrderIncludes::BILLING,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::COMMENTS,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::ITEMS,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::PAYMENT,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::TAGS,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::TAXES,
+        OrderIncludes::BILLING,
+        OrderIncludes::COMMENTS,
+        OrderIncludes::ITEMS,
+        OrderIncludes::PAYMENT,
+        OrderIncludes::TAGS,
+        OrderIncludes::TAXES,
     )
     ->find(1);
 ```
