@@ -1,8 +1,192 @@
 ## Introduction
 
+## Show Order
 
+```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\FetchOrderService;
 
-## Relationships
+$client  = new Client($refeshToken);
+$service = new FetchOrderService($client);
+
+$order = $service->find(1);
+
+$createdAt     = $order->createdAt();
+$deletedAt     = $order->deletedAt();
+$id            = $order->id();
+$invoiceNumber = $order->invoiceNumber();
+$isFirst       = $order->isFirst();
+$isHidden      = $order->isHidden();
+$invoiceStatus = $order->invoiceStatus();
+$mode          = $order->mode();
+$reference     = $order->reference();
+$source        = $order->source();
+$subtotal      = $order->subtotal()->value();
+$total         = $order->total()->value();
+$updatedAt     = $order->updatedAt()->value();
+```
+
+## Index Orders
+When retrieving multiple orders, you can load the same relations as in [Show Orders](#extra-information). You can also specify filter parameters.
+
+```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\FetchOrderService;
+
+$client  = new Client($refeshToken);
+$service = new FetchOrderService($client);
+
+$orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
+```
+
+### Filter Orders
+
+// todo
+
+```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\FetchOrderService;
+
+$client  = new Client($refeshToken);
+$service = new FetchOrderService($client);
+
+/** @var Order[] $orders */
+$orders = $service->get(function(OrderFilter $filter) {
+    $filter
+      ->affiliateId(1234)
+      ->checkoutId(1234)
+      ->contractId(1234)
+      ->contractType(...)
+      ->country(...)
+      ->direction(...)
+      ->discountCode(...)
+      ->email(...)
+      ->hasBump(...)
+      ->hasTax(...)
+      ->include(...)
+      ->invoiceStatus(...)
+      ->isDeleted(...)
+      ->isFirst(...)
+      ->isHidden(...)
+      ->isUpsell(...)
+      ->limit(...)
+      ->mode(...)
+      ->page(...)
+      ->paymentStatus(...)
+      ->productId(1234)
+      ->productTag(...)
+      ->query(...)
+      ->sinceInvoiceDate(...)
+      ->sincePaidAt(...)
+      ->sort(...)
+      ->source(...)
+      ->untilInvoiceDate(...)
+      ->untilPaidAt(...);
+});
+```
+
+## Create Order
+When creating an order, you can load the same relations as in [Show Orders](#extra-information).
+
+```php
+use \PlugAndPay\Sdk\Entity\Address;
+use \PlugAndPay\Sdk\Entity\Billing;
+use \PlugAndPay\Sdk\Entity\Comment;
+use \PlugAndPay\Sdk\Entity\Item;
+use \PlugAndPay\Sdk\Entity\Money;
+use \PlugAndPay\Sdk\Entity\Order;
+use \PlugAndPay\Sdk\Entity\Payment;
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Enum\PaymentStatus;
+use \PlugAndPay\Sdk\Enum\TaxExempt;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\StoreOrderService;
+
+$client  = new Client($refeshToken);
+$service = new StoreOrderService($client);
+$order = (new Order())
+    ->taxExempt(TaxExempt::REVERSE)
+    ->setTaxIncluded(true)
+    ->setHidden(false)
+    ->setBilling(
+        (new Billing())
+            ->setAddress(
+                (new Address(...))
+                    ->setCity(...)
+                    ->setCountry(...)
+                    ->setStreet(...)
+                    ->setStreetSuffix(...)
+                    ->setZipcode(...)
+            )
+            ->setCompany(...)
+            ->setEmail('rosalie39@example.net')
+            ->setFirstName('Bilal')
+            ->setInvoiceEmail(...)
+            ->setLastName('de Wit')
+            ->setTelephone(...)
+            ->setWebsite(...)
+    )
+    ->setComments([
+        (new Comment())->setValue('the comment'),
+    ])
+    ->setItems([
+        (new Item())
+            ->setAmount(new Money(10.))
+            ->setLabel('the-label')
+            ->setQuantity(2)
+            ->setTaxByRateId(123)
+            ->setProductId(123),
+    ])
+    ->setPayment((new Payment())->setStatus(PaymentStatus::PROCESSING))
+    ->setTags(['first_tag', 'second_tag']);
+
+$order = $service->create($order);
+$orderId = $order->id();
+```
+
+## Update Order
+When creating an order, you can load the same relations as in [Show Orders](#extra-information).
+
+```php
+use \PlugAndPay\Sdk\Entity\Order;
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\StoreOrderService;
+
+$client  = new Client($refeshToken);
+$service = new StoreOrderService($client);
+$orderId = 12;
+
+$order = $service->update($orderId, function(Order $order) {
+    $order
+        ->setTags(['first_tag', 'second_tag'])
+        ->setPayment((new Payment())->setStatus(PaymentStatus::PROCESSING))
+        ->setBilling(
+            (new Billing())
+                ->setEmail('rosalie39@example.net')
+        )
+})
+```
+
+## Delete Order (todo)
+
+// todo
+
+```php
+use \PlugAndPay\Sdk\Entity\Order;
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\StoreOrderService;
+
+$client  = new Client($refeshToken);
+$service = new StoreOrderService($client);
+$orderId = 12;
+
+$service->delete($orderId)
+```
+
+## Extra Information
 
 All possible relationships:
 ```php
@@ -117,165 +301,4 @@ $tax->rate()->percentage()
 $item = $order->items()[0];
 $itemTaxValue      = $item->tax()->amount()->value();
 $itemTaxPercentage = $item->tax()->rate()->percentage();
-```
-
-## Show Order
-
-```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
-
-$client  = new Client($refeshToken);
-$service = new FetchOrderService($client);
-
-$order = $service->find(1);
-
-$createdAt     = $order->createdAt();
-$deletedAt     = $order->deletedAt();
-$id            = $order->id();
-$invoiceNumber = $order->invoiceNumber();
-$isFirst       = $order->isFirst();
-$isHidden      = $order->isHidden();
-$invoiceStatus = $order->invoiceStatus();
-$mode          = $order->mode();
-$reference     = $order->reference();
-$source        = $order->source();
-$subtotal      = $order->subtotal()->value();
-$total         = $order->total()->value();
-$updatedAt     = $order->updatedAt()->value();
-```
-
-## Index Orders
-When retrieving multiple orders, you can load the same relations as in [Show Orders](#Relationships). You can also specify filter parameters.
-
-```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
-
-$client  = new Client($refeshToken);
-$service = new FetchOrderService($client);
-
-$orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
-```
-
-### Filter Orders
-
-```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
-
-$client  = new Client($refeshToken);
-$service = new FetchOrderService($client);
-
-/** @var Order[] $orders */
-$orders = $service->get(function(OrderFilter $filter) {
-    $filter
-      ->affiliateId(1234)
-      ->checkoutId(1234)
-      ->contractId(1234)
-      ->contractType(...)
-      ->country(...)
-      ->direction(...)
-      ->discountCode(...)
-      ->email(...)
-      ->hasBump(...)
-      ->hasTax(...)
-      ->include(...)
-      ->invoiceStatus(...)
-      ->isDeleted(...)
-      ->isFirst(...)
-      ->isHidden(...)
-      ->isUpsell(...)
-      ->limit(...)
-      ->mode(...)
-      ->page(...)
-      ->paymentStatus(...)
-      ->productId(1234)
-      ->productTag(...)
-      ->query(...)
-      ->sinceInvoiceDate(...)
-      ->sincePaidAt(...)
-      ->sort(...)
-      ->source(...)
-      ->untilInvoiceDate(...)
-      ->untilPaidAt(...);
-});
-```
-
-## Create Order
-When creating an order, you can load the same relations as in [Show Orders](#Relationships).
-
-```php
-use \PlugAndPay\Sdk\Entity\Address;
-use \PlugAndPay\Sdk\Entity\Billing;
-use \PlugAndPay\Sdk\Entity\Comment;
-use \PlugAndPay\Sdk\Entity\Item;
-use \PlugAndPay\Sdk\Entity\Money;
-use \PlugAndPay\Sdk\Entity\Order;
-use \PlugAndPay\Sdk\Entity\Payment;
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Enum\PaymentStatus;
-use \PlugAndPay\Sdk\Enum\TaxExempt;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\StoreOrderService;
-
-$client  = new Client($refeshToken);
-$service = new StoreOrderService($client);
-$order = (new Order())
-    ->taxExempt(TaxExempt::REVERSE)
-    ->setTaxIncluded(true)
-    ->setHidden(false)
-    ->setBilling(
-        (new Billing())
-            ->setAddress(
-                (new Address(...))
-                    ->setCity(...)
-                    ->setCountry(...)
-                    ->setStreet(...)
-                    ->setStreetSuffix(...)
-                    ->setZipcode(...)
-            )
-            ->setCompany(...)
-            ->setEmail('rosalie39@example.net')
-            ->setFirstName('Bilal')
-            ->setInvoiceEmail(...)
-            ->setLastName('de Wit')
-            ->setTelephone(...)
-            ->setWebsite(...)
-    )
-    ->setComments([
-        (new Comment())->setValue('the comment'),
-    ])
-    ->setItems([
-        (new Item())
-            ->setAmount(new Money(10.))
-            ->setLabel('the-label')
-            ->setQuantity(2)
-            ->setTaxByRateId(123)
-            ->setProductId(123),
-    ])
-    ->setPayment((new Payment())->setStatus(PaymentStatus::PROCESSING))
-    ->setTags(['first_tag', 'second_tag']);
-
-$order = $service->create($order);
-$orderId = $order->id();
-```
-
-## Update Order
-When creating an order, you can load the same relations as in [Show Orders](#Relationships).
-
-```php
-use \PlugAndPay\Sdk\Entity\Order;
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\StoreOrderService;
-
-$client  = new Client($refeshToken);
-$service = new StoreOrderService($client);
-$orderId = 12;
-
-$order = $service->update($orderId, function(Order $order) {
-    $order->setTags(['first_tag', 'second_tag']);
-})
 ```
