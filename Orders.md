@@ -24,23 +24,25 @@ $total         = $order->total()->value();
 $updatedAt     = $order->updatedAt()->value();
 ```
 
-### Include Order Relationships
+### Relationships
 
 All possible relationships:
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+
 $service
     ->include(
-        \PlugAndPay\Sdk\Enum\OrderIncludes::BILLING,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::COMMENTS,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::ITEMS,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::PAYMENT,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::TAGS,
-        \PlugAndPay\Sdk\Enum\OrderIncludes::TAXES,
+        OrderIncludes::BILLING,
+        OrderIncludes::COMMENTS,
+        OrderIncludes::ITEMS,
+        OrderIncludes::PAYMENT,
+        OrderIncludes::TAGS,
+        OrderIncludes::TAXES,
     )
     ->find(1);
 ```
 
-### Include Order Billing
+### Billing
 
 ```php
 $order = $service
@@ -63,7 +65,7 @@ $streetSuffix = $billing->address()->streetSuffix();
 $zipcode      = $billing->address()->zipcode();
 ```
 
-### Include Order Comments
+### Comments
 
 ```php
 $order = $service
@@ -78,7 +80,7 @@ $updatedAt = $comment->updatedAt();
 $value     = $comment->value();
 ```
 
-### Include Order Items
+### Items
 
 ```php
 $order = $service
@@ -96,7 +98,7 @@ $quantity      = $item->quantity();
 $subtotal      = $item->subtotal()->value();
 ```
 
-### Include Order Payment
+### Payment
 
 ```php
 $order = $service
@@ -111,7 +113,7 @@ $status  = $payment->status();
 $url     = $payment->url();
 ```
 
-### Include Order Tags
+### Tags
 
 ```php
 $order = $service
@@ -121,7 +123,7 @@ $order = $service
 $tags = $order->tags();
 ```
 
-### Include Order Taxes
+### Taxes
 
 ```php
 $order = $service
@@ -140,7 +142,7 @@ $itemTaxPercentage = $item->tax()->rate()->percentage();
 ```
 
 ## Index Orders
-When retrieving multiple orders, you can load the same relations as in [Show Orders](#Include Order Relationships). You can also specify filter parameters.
+When retrieving multiple orders, you can load the same relations as in [Show Orders](#Relationships). You can also specify filter parameters.
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -198,7 +200,7 @@ $orders = $service->get(function(OrderFilter $filter) {
 ```
 
 ## Create Order
-When creating an order, you can load the same relations as in [Show Orders](#Include Order Relationships).
+When creating an order, you can load the same relations as in [Show Orders](#Relationships).
 
 ```php
 use \PlugAndPay\Sdk\Entity\Address;
@@ -257,7 +259,7 @@ $orderId = $order->id();
 ```
 
 ## Update Order
-When creating an order, you can load the same relations as in [Show Orders](#Include Order Relationships).
+When creating an order, you can load the same relations as in [Show Orders](#Relationships).
 
 ```php
 use \PlugAndPay\Sdk\Entity\Order;
