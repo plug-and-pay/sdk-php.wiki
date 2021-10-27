@@ -1,4 +1,4 @@
-## Basic Order Methods
+## Basic
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
