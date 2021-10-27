@@ -1,4 +1,4 @@
-### Show Order
+## Basic Order Methods
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -24,7 +24,7 @@ $total         = $order->total()->value();
 $updatedAt     = $order->updatedAt()->value();
 ```
 
-#### Include Order Relationships
+## Include Order Relationships
 
 All possible relationships:
 ```php
@@ -40,7 +40,7 @@ $service
     ->find(1);
 ```
 
-#### Include Order Billing
+### Include Order Billing
 
 ```php
 $order = $service
@@ -63,7 +63,7 @@ $streetSuffix = $billing->address()->streetSuffix();
 $zipcode      = $billing->address()->zipcode();
 ```
 
-#### Include Order Comments
+### Include Order Comments
 
 ```php
 $order = $service
@@ -78,7 +78,7 @@ $updatedAt = $comment->updatedAt();
 $value     = $comment->value();
 ```
 
-#### Include Order Items
+### Include Order Items
 
 ```php
 $order = $service
@@ -96,7 +96,7 @@ $quantity      = $item->quantity();
 $subtotal      = $item->subtotal()->value();
 ```
 
-#### Include Order Payment
+### Include Order Payment
 
 ```php
 $order = $service
@@ -111,7 +111,7 @@ $status  = $payment->status();
 $url     = $payment->url();
 ```
 
-#### Include Order Tags
+### Include Order Tags
 
 ```php
 $order = $service
@@ -121,7 +121,7 @@ $order = $service
 $tags = $order->tags();
 ```
 
-#### Include Order Taxes
+### Include Order Taxes
 
 ```php
 $order = $service
