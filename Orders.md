@@ -1,6 +1,7 @@
 ## Introduction
 
 ## Show Order
+To load more information see [Extra Information](#extra-information). You can also specify filter parameters.
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -27,7 +28,7 @@ $updatedAt     = $order->updatedAt()->value();
 ```
 
 ## Index Orders
-When retrieving multiple orders, to load more information see [Extra Information](#extra-information). You can also specify filter parameters.
+To load more information see [Extra Information](#extra-information). You can also specify filter parameters.
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -40,7 +41,7 @@ $service = new FetchOrderService($client);
 $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
 ```
 
-### Filter Orders :construction:
+### Filter Orders
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -55,32 +56,31 @@ $orders = $service->get(function(OrderFilter $filter) {
       ->affiliateId(1234)
       ->checkoutId(1234)
       ->contractId(1234)
-      ->contractType(...)
-      ->country(...)
-      ->direction(...)
-      ->discountCode(...)
-      ->email(...)
-      ->hasBump(...)
-      ->hasTax(...)
-      ->include(...)
-      ->invoiceStatus(...)
-      ->isDeleted(...)
-      ->isFirst(...)
-      ->isHidden(...)
-      ->isUpsell(...)
-      ->limit(...)
-      ->mode(...)
-      ->page(...)
-      ->paymentStatus(...)
+      ->contractType(\PlugAndPay\Sdk\Enum\ContractType::SUBSCRIPTION)
+      ->country('NL')
+      ->direction(\PlugAndPay\Sdk\Enum\Direction::DESC)
+      ->discountCode('sale123')
+      ->email('maarten.veenstra@example.net')
+      ->hasBump(true)
+      ->hasTax(true)
+      ->invoiceStatus(\PlugAndPay\Sdk\Enum\InvoiceStatus::FINAL)
+      ->isDeleted(true)
+      ->isFirst(true)
+      ->isHidden(true)
+      ->isUpsell(true)
+      ->limit(1)
+      ->mode(\PlugAndPay\Sdk\Enum\OrderMode::LIVE)
+      ->page(2)
+      ->paymentStatus(\PlugAndPay\Sdk\Enum\PaymentStatus::PAID)
       ->productId(1234)
-      ->productTag(...)
-      ->query(...)
-      ->sinceInvoiceDate(...)
-      ->sincePaidAt(...)
-      ->sort(...)
-      ->source(...)
-      ->untilInvoiceDate(...)
-      ->untilPaidAt(...);
+      ->productTag('color-blue')
+      ->query('Piet Niet')
+      ->sinceInvoiceDate(new DateTime())
+      ->sincePaidAt(new DateTime())
+      ->sort(\PlugAndPay\Sdk\Enum\OrderSortType::PAID_AT)
+      ->source(\PlugAndPay\Sdk\Enum\OrderSource::API)
+      ->untilInvoiceDate(new DateTime())
+      ->untilPaidAt(new DateTime());
 });
 ```
 
