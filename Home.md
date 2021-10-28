@@ -24,19 +24,19 @@ use PlugAndPay\Sdk\Exception\RelationNotLoadedException;
 use PlugAndPay\Sdk\Exception\ValidationException;
 
 try {
-    $service->find(1);
+    // Place your code that uses the SDK inside this block.
 } catch (ValidationException $exception) {
-     # The information that has been sent is incorrect. If
-     # you want to forward this in your response, this would
-     # return an HTTP status Unprocessable Entity (422).
+    # The information that has been sent is incorrect. If
+    # you want to forward this in your response, this would
+    # return an HTTP status Unprocessable Entity (422).
  
-     // All messages separated by a space
-     $message = $exception->getMessage();
-     // First notification of the first error. There can be
-     // multiple errors with the same field
-     $exception->errors()[0]->message());
-     // The field that did not pass the validation successfully.
-     $exception->errors()[0]->field());
+    // All messages separated by a space
+    $message = $exception->getMessage();
+    // First notification of the first error. There can be
+    // multiple errors with the same field
+    $exception->errors()[0]->message());
+    // The field that did not pass the validation successfully.
+    $exception->errors()[0]->field());
 
  } catch (NotFoundException $exception) {
     # Entry not found. You probably gave the wrong id to
