@@ -2,8 +2,8 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Show Order
-To load more information see [Extra Information](#extra-information). You can also specify filter parameters.
+## Show
+To load more information see [Extra Information](#extra-information).
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -29,8 +29,8 @@ $total         = $order->total()->value();
 $updatedAt     = $order->updatedAt()->value();
 ```
 
-## Index Orders
-To load more information see [Extra Information](#extra-information). You can also specify filter parameters.
+## Index
+To load more information see [Extra Information](#extra-information).
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -43,7 +43,7 @@ $service = new FetchOrderService($client);
 $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
 ```
 
-### Filter Orders
+### Filter
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -101,10 +101,10 @@ use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Enum\PaymentStatus;
 use \PlugAndPay\Sdk\Enum\TaxExempt;
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\StoreOrderService;
+use \PlugAndPay\Sdk\Service\CreateOrderService;
 
 $client  = new Client($refeshToken);
-$service = new StoreOrderService($client);
+$service = new CreateOrderService($client);
 $order = (new Order())
     ->taxExempt(TaxExempt::REVERSE)
     ->setTaxIncluded(true)
@@ -146,16 +146,16 @@ $orderId = $order->id();
 ```
 
 ## Update Order
-When creating an order, to load more information see [Extra Information](#extra-information).
+See [Extra Information](#extra-information) to load more information in your response.
 
 ```php
 use \PlugAndPay\Sdk\Entity\Order;
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\StoreOrderService;
+use \PlugAndPay\Sdk\Service\CreateOrderService;
 
 $client  = new Client($refeshToken);
-$service = new StoreOrderService($client);
+$service = new CreateOrderService($client);
 $orderId = 12;
 
 $order = $service->update($orderId, function(Order $order) {
@@ -169,7 +169,7 @@ $order = $service->update($orderId, function(Order $order) {
 })
 ```
 
-## Delete Order :construction:
+## Destroy Order :construction:
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -293,7 +293,7 @@ $tax->amount()->value()
 $tax->rate()->percentage()
 
 // Tax per item
-$item = $order->items()[0];
+$item              = $order->items()[0];
 $itemTaxValue      = $item->tax()->amount()->value();
 $itemTaxPercentage = $item->tax()->rate()->percentage();
 ```

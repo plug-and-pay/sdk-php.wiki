@@ -16,7 +16,7 @@
 
 ## Exceptions
 
-Your application will be better and more stable if you take the exceptions into account. It is therefore good to catch the errors when they arise. You can decide for yourself how you want to deal with the error.
+}}Your application will be better and more stable if you take the exceptions into account. It is therefore good to catch the errors when they arise. Then you can decide for yourself how you want to deal with the error.
 
 ```php
 use PlugAndPay\Sdk\Exception\NotFoundException;
@@ -24,8 +24,11 @@ use PlugAndPay\Sdk\Exception\RelationNotLoadedException;
 use PlugAndPay\Sdk\Exception\ValidationException;
 
 try {
+
     // Place your code that uses the SDK inside this block.
+
 } catch (ValidationException $exception) {
+
     # The information that has been sent is incorrect. If
     # you want to forward this in your response, this would
     # return an HTTP status Unprocessable Entity (422).
@@ -39,12 +42,14 @@ try {
     $exception->errors()[0]->field());
 
  } catch (NotFoundException $exception) {
+ 
     # Entry not found. You probably gave the wrong id to
     # the service. You have to solve this error in your
     # application, otherwise you would expect an HTTP
     # Internal Server Error (500).
     
 } catch (RelationNotLoadedException $exception) {
+
     # You are trying to extract a relation from an entity
     # that has not yet been loaded. You can include this
     # by using the `include()` method of the service. You
