@@ -116,13 +116,12 @@ $order = (new Order())
                     ->setCity(...)
                     ->setCountry(...)
                     ->setStreet(...)
-                    ->setStreetSuffix(...)
+                    ->setHouseNumber(...)
                     ->setZipcode(...)
             )
             ->setCompany(...)
             ->setEmail('rosalie39@example.net')
             ->setFirstName('Bilal')
-            ->setInvoiceEmail(...)
             ->setLastName('de Wit')
             ->setTelephone(...)
             ->setWebsite(...)
@@ -159,13 +158,9 @@ $service = new CreateOrderService($client);
 $orderId = 12;
 
 $order = $service->update($orderId, function(Order $order) {
-    $order
-        ->setTags(['first_tag', 'second_tag'])
-        ->setPayment((new Payment())->setStatus(PaymentStatus::PROCESSING))
-        ->setBilling(
-            (new Billing())
-                ->setEmail('rosalie39@example.net')
-        )
+    $order->setTags(['first_tag', 'second_tag']);
+    $order->payment()->setStatus(PaymentStatus::PROCESSING);
+    $order->billing()->setEmail('rosalie39@example.net');
 })
 ```
 
@@ -211,14 +206,13 @@ $billing = $order->billing();
 $company      = $billing->company();
 $email        = $billing->email();
 $firstName    = $billing->firstName();
-$invoiceEmail = $billing->invoiceEmail();
 $lastName     = $billing->lastName();
 $telephone    = $billing->telephone();
 $website      = $billing->website();
 $city         = $billing->address()->city();
 $country      = $billing->address()->country();
 $street       = $billing->address()->street();
-$streetSuffix = $billing->address()->streetSuffix();
+$houseNumber  = $billing->address()->houseNumber();
 $zipcode      = $billing->address()->zipcode();
 ```
 
@@ -235,6 +229,24 @@ $createdAt = $comment->createdAt();
 $id        = $comment->id();
 $updatedAt = $comment->updatedAt();
 $value     = $comment->value();
+```
+
+### Discount
+
+```php
+/** @var \PlugAndPay\Sdk\Entity\Order $order */
+$order = $service
+    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::DISCOUNTS)
+    ->find(1);
+
+$discount = $order->discounts()[0];
+// Or receive all discounts per item:
+$order->items()[0]->discounts()[0];
+
+$value    = $discount->amount()->value();
+$currency = $discount->amount()->currency();
+$code     = $discount->code();
+$type     = $discount->type();
 ```
 
 ### Items
