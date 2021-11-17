@@ -56,5 +56,11 @@ try {
     # have to solve this error in your application, otherwise
     # you would expect an HTTP Internal Server Error (500).
     
+} catch (DecodeResponseException $exception) {
+
+    # Failed to decode the response. You would expect an
+    # HTTP Internal Server Error (500) and you have to
+    # contact Plug&Pay customer service.
+    
 }
 ```
