@@ -16,7 +16,7 @@
 
 ## Exceptions
 
-}}Your application will be better and more stable if you take the exceptions into account. It is therefore good to catch the errors when they arise. Then you can decide for yourself how you want to deal with the error.
+Your application will be better and more stable if you take the exceptions into account. It is therefore good to catch the errors when they arise. Then you can decide for yourself how you want to deal with the error.
 
 ```php
 use PlugAndPay\Sdk\Exception\NotFoundException;
