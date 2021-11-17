@@ -26,7 +26,7 @@ $reference     = $order->reference();
 $source        = $order->source();
 $subtotal      = $order->subtotal()->value();
 $total         = $order->total()->value();
-$updatedAt     = $order->updatedAt()->value();
+$updatedAt     = $order->updatedAt();
 ```
 
 ## Index
