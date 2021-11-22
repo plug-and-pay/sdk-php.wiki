@@ -9,7 +9,7 @@ To load more information see [Extra Information](#extra-information).
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\FetchOrderService;
 
-$client  = new Client($refeshToken);
+$client  = new Client($token);
 $service = new FetchOrderService($client);
 
 $order = $service->find(1);
@@ -37,7 +37,7 @@ use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\FetchOrderService;
 
-$client  = new Client($refeshToken);
+$client  = new Client($token);
 $service = new FetchOrderService($client);
 
 $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
@@ -49,7 +49,7 @@ $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->ge
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\FetchOrderService;
 
-$client  = new Client($refeshToken);
+$client  = new Client($token);
 $service = new FetchOrderService($client);
 
 /** @var Order[] $orders */
@@ -103,7 +103,7 @@ use \PlugAndPay\Sdk\Enum\TaxExempt;
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\CreateOrderService;
 
-$client  = new Client($refeshToken);
+$client  = new Client($token);
 $service = new CreateOrderService($client);
 $order = (new Order())
     ->taxExempt(TaxExempt::REVERSE)
@@ -153,7 +153,7 @@ use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\CreateOrderService;
 
-$client  = new Client($refeshToken);
+$client  = new Client($token);
 $service = new CreateOrderService($client);
 $orderId = 12;
 
@@ -164,13 +164,13 @@ $order = $service->update($orderId, function(Order $order) {
 })
 ```
 
-## Destroy Order :construction:
+## Destroy Order
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\DeleteOrderService;
 
-$client  = new Client($refeshToken);
+$client  = new Client($token);
 $service = new DeleteOrderService($client);
 $orderId = 12;
 
