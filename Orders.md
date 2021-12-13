@@ -106,7 +106,7 @@ use \PlugAndPay\Sdk\Service\CreateOrderService;
 $client  = new Client($token);
 $service = new CreateOrderService($client);
 $order = (new Order())
-    ->taxExempt(TaxExempt::REVERSE)
+    ->setTaxExempt(TaxExempt::REVERSE)
     ->setTaxIncluded(true)
     ->setHidden(false)
     ->setBilling(
@@ -120,7 +120,7 @@ $order = (new Order())
                     ->setZipcode('2231 JE')
             )
             ->setCompany('RosLie B.V.')
-            ->setEmail('rosalie39@example.net')
+            ->setEmail('test@test.nl')
             ->setFirstName('Bilal')
             ->setLastName('de Wit')
             ->setTelephone('0678786754')
