@@ -7,10 +7,10 @@ To load more information see [Extra Information](#extra-information).
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
+use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
-$service = new FetchOrderService($client);
+$service = new OrderService($client);
 
 $order = $service->find(1);
 
@@ -35,10 +35,10 @@ To load more information see [Extra Information](#extra-information).
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
+use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
-$service = new FetchOrderService($client);
+$service = new OrderService($client);
 
 $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
 ```
@@ -47,12 +47,11 @@ $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->ge
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\FetchOrderService;
+use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
-$service = new FetchOrderService($client);
+$service = new OrderService($client);
 
-/** @var Order[] $orders */
 $orders = $service->get(function(OrderFilter $filter) {
     $filter
       ->affiliateId(1234)
@@ -102,10 +101,10 @@ use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Enum\PaymentStatus;
 use \PlugAndPay\Sdk\Enum\TaxExempt;
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\CreateOrderService;
+use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
-$service = new CreateOrderService($client);
+$service = new OrderService($client);
 $order = (new Order())
     ->setTaxExempt(TaxExempt::REVERSE)
     ->setTaxIncluded(true)
@@ -134,14 +133,16 @@ $order = (new Order())
     ->setComments([
         (new Comment())->setValue('the comment'),
     ])
-    ->setItems([
-        (new Item())
-            ->setAmount(new Money(10.))
-            ->setLabel('the-label')
-            ->setQuantity(2)
-            ->setTaxByRateId(123)
-            ->setProductId(123),
-    ])
+    ->setItems(
+        [
+            (new Item())
+                ->setAmount(new Money(10.))
+                ->setLabel('the-label')
+                ->setQuantity(2)
+                ->setTaxByRateId(123)
+                ->setProductId(123),
+        ]
+    )
     ->setPayment((new Payment())->setStatus(PaymentStatus::PROCESSING))
     ->setTags(['first_tag', 'second_tag']);
 
@@ -150,16 +151,16 @@ $orderId = $order->id();
 ```
 
 ## Update Order
-See [Extra Information](#extra-information) to load more information in your response.
+See [Extra Information](#extra-information) to load more information in your response. For now, you cannot update order items and discounts.
 
 ```php
 use \PlugAndPay\Sdk\Entity\Order;
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\CreateOrderService;
+use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
-$service = new CreateOrderService($client);
+$service = new OrderService($client);
 $orderId = 12;
 
 $order = $service->update($orderId, function(Order $order) {
@@ -173,16 +174,17 @@ $order = $service->update($orderId, function(Order $order) {
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\DeleteOrderService;
+use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
-$service = new DeleteOrderService($client);
+$service = new OrderService($client);
 $orderId = 12;
 
 $service->delete($orderId)
 ```
 
 ## Extra Information
+By using the include method you can get more information. It is important that you only request the information you need.
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
