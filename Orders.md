@@ -93,6 +93,7 @@ When creating an order, to load more information see [Extra Information](#extra-
 use \PlugAndPay\Sdk\Entity\Address;
 use \PlugAndPay\Sdk\Entity\Billing;
 use \PlugAndPay\Sdk\Entity\Comment;
+use \PlugAndPay\Sdk\Entity\Contact;
 use \PlugAndPay\Sdk\Entity\Item;
 use \PlugAndPay\Sdk\Entity\Money;
 use \PlugAndPay\Sdk\Entity\Order;
@@ -119,12 +120,16 @@ $order = (new Order())
                     ->setHouseNumber('55 b')
                     ->setZipcode('2231 JE')
             )
-            ->setCompany('RosLie B.V.')
-            ->setEmail('test@test.nl')
-            ->setFirstName('Bilal')
-            ->setLastName('de Wit')
-            ->setTelephone('0678786754')
-            ->setWebsite('roslie.nl')
+            ->setContact(
+                (new Contact())
+                    ->setCompany('RosLie B.V.')
+                    ->setEmail('test@test.nl')
+                    ->setFirstName('Bilal')
+                    ->setLastName('de Wit')
+                    ->setTelephone('0678786754')
+                    ->setWebsite('roslie.nl')
+                    ->setVatIdNumber('NL000099998B57')
+            )
     )
     ->setComments([
         (new Comment())->setValue('the comment'),
@@ -160,7 +165,7 @@ $orderId = 12;
 $order = $service->update($orderId, function(Order $order) {
     $order->setTags(['first_tag', 'second_tag']);
     $order->payment()->setStatus(PaymentStatus::PROCESSING);
-    $order->billing()->setEmail('rosalie39@example.net');
+    $order->billing()->contact()->setEmail('rosalie39@example.net');
 })
 ```
 

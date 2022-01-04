@@ -22,6 +22,7 @@ Your application will be better and more stable if you take the exceptions into 
 use PlugAndPay\Sdk\Exception\NotFoundException;
 use PlugAndPay\Sdk\Exception\RelationNotLoadedException;
 use PlugAndPay\Sdk\Exception\ValidationException;
+use PlugAndPay\Sdk\Exception\UnauthenticatedException;
 
 try {
 
@@ -41,7 +42,13 @@ try {
     // The field that did not pass the validation successfully.
     $exception->errors()[0]->field());
 
- } catch (NotFoundException $exception) {
+ } catch (UnauthenticatedException $exception) {
+ 
+    # Unable to connect with Plug&Pay. Request is
+    # unauthenticated. Please check if the token
+    # is correct.
+    
+} catch (NotFoundException $exception) {
  
     # Entry not found. You probably gave the wrong id to
     # the service. You have to solve this error in your
