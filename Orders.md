@@ -97,7 +97,9 @@ use \PlugAndPay\Sdk\Entity\Item;
 use \PlugAndPay\Sdk\Entity\Money;
 use \PlugAndPay\Sdk\Entity\Order;
 use \PlugAndPay\Sdk\Entity\Payment;
+use \PlugAndPay\Sdk\Entity\PaymentRequest;
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Enum\PaymentRequestType;
 use \PlugAndPay\Sdk\Enum\PaymentStatus;
 use \PlugAndPay\Sdk\Enum\TaxExempt;
 use \PlugAndPay\Sdk\Service\Client;
@@ -143,7 +145,13 @@ $order = (new Order())
                 ->setProductId(123),
         ]
     )
-    ->setPayment((new Payment())->setStatus(PaymentStatus::PROCESSING))
+    ->setPayment((new Payment())
+        ->setStatus(PaymentStatus::PROCESSING))
+    ->setPaymentRequest((new PaymentRequest())
+        ->setType(PaymentRequestType::LINK)
+        ->setIban('NL55INGB0000000000')
+        ->setName('John Doe')
+    )
     ->setTags(['first_tag', 'second_tag']);
 
 $order = $service->create($order);

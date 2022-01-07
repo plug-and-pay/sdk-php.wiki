@@ -47,6 +47,7 @@ try {
     # Unable to connect with Plug&Pay. Request is
     # unauthenticated. Please check if the token
     # is correct.
+    # Unauthorized Error (401).
     
 } catch (NotFoundException $exception) {
  
@@ -63,7 +64,12 @@ try {
     # have to solve this error in your application, otherwise
     # you would expect an HTTP Internal Server Error (500).
     
-} catch (DecodeResponseException $exception) {
+} catch (BadFunctionCallException $exception) {
+ 
+    # It is not possible to use this function in this way.
+    # Unauthorized Error (500).
+     
+ } catch (DecodeResponseException $exception) {
 
     # Failed to decode the response. You would expect an
     # HTTP Internal Server Error (500) and you have to
