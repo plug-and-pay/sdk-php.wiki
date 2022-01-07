@@ -89,8 +89,6 @@ $orders = $service->get(function(OrderFilter $filter) {
 When creating an order, to load more information see [Extra Information](#extra-information).
 
 ```php
-<?php
-
 use \PlugAndPay\Sdk\Entity\Address;
 use \PlugAndPay\Sdk\Entity\Billing;
 use \PlugAndPay\Sdk\Entity\Comment;
