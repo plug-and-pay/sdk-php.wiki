@@ -89,6 +89,8 @@ $orders = $service->get(function(OrderFilter $filter) {
 When creating an order, to load more information see [Extra Information](#extra-information).
 
 ```php
+<?php
+
 use \PlugAndPay\Sdk\Entity\Address;
 use \PlugAndPay\Sdk\Entity\Billing;
 use \PlugAndPay\Sdk\Entity\Comment;
@@ -111,30 +113,29 @@ $order = (new Order())
     ->setTaxExempt(TaxExempt::REVERSE)
     ->setTaxIncluded(true)
     ->setHidden(false)
-    ->setBilling(
-        (new Billing())
-            ->setAddress(
-                (new Address())
-                    ->setCity('Rijnsburg')
-                    ->setCountry('NL')
-                    ->setStreet('Koestraat')
-                    ->setHouseNumber('55 b')
-                    ->setZipcode('2231 JE')
-            )
-            ->setContact(
-                (new Contact())
-                    ->setCompany('RosLie B.V.')
-                    ->setEmail('test@test.nl')
-                    ->setFirstName('Bilal')
-                    ->setLastName('de Wit')
-                    ->setTelephone('0678786754')
-                    ->setWebsite('roslie.nl')
-                    ->setVatIdNumber('NL000099998B57')
-            )
+    ->setBilling((new Billing())
+        ->setAddress((new Address())
+            ->setCity('Rijnsburg')
+            ->setCountry('NL')
+            ->setStreet('Koestraat')
+            ->setHouseNumber('55 b')
+            ->setZipcode('2231 JE')
+        )
+        ->setContact((new Contact())
+            ->setCompany('RosLie B.V.')
+            ->setEmail('test@test.nl')
+            ->setFirstName('Bilal')
+            ->setLastName('de Wit')
+            ->setTelephone('0678786754')
+            ->setWebsite('roslie.nl')
+            ->setVatIdNumber('NL000099998B57')
+        )
     )
-    ->setComments([
-        (new Comment())->setValue('the comment'),
-    ])
+    ->setComments(
+        [
+            (new Comment())->setValue('the comment'),
+        ]
+    )
     ->setItems(
         [
             (new Item())
