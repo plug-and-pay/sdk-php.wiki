@@ -24,8 +24,8 @@ $invoiceStatus = $order->invoiceStatus();
 $mode          = $order->mode();
 $reference     = $order->reference();
 $source        = $order->source();
-$subtotal      = $order->subtotal()->value();
-$total         = $order->total()->value();
+$amount      = $order->amount()->value();
+$amountWithTax         = $order->amountWithTax()->value();
 $updatedAt     = $order->updatedAt();
 ```
 
@@ -278,7 +278,7 @@ $id            = $item->id();
 $label         = $item->label();
 $productId     = $item->productId();
 $quantity      = $item->quantity();
-$subtotal      = $item->subtotal()->value();
+$amount      = $item->amount()->value();
 ```
 
 ### Payment
