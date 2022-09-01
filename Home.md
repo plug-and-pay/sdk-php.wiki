@@ -110,10 +110,10 @@ $service = new \PlugAndPay\Sdk\Service\OrderService($client);
 The SDK uses predefined responses in the tests. Feel free to use that instead of mocking the Guzzle Client.
 
 ```php
-use \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowClientMock;
+use \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowMockClient;
 use \PlugAndPay\Sdk\Service\OrderService;
 
-$client  = new \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderDestroyClientMock(Response::HTTP_NO_CONTENT, []);
+$client = new \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderDestroyMockClient(Response::HTTP_NO_CONTENT, []);
 
 (new \PlugAndPay\Sdk\Service\OrderService($client))->delete(1);
 
@@ -123,11 +123,11 @@ $client  = new \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderDestroyClientMock(R
 By using the methods on the client you can get additional responses:
 
 ```php
-use \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowClientMock;
+use \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowMockClient;
 use \PlugAndPay\Sdk\Service\OrderService;
 
-$client  = (new OrderShowClientMock(['id' => 1]))->billing();
-$order = (new \PlugAndPay\Sdk\Service\OrderService($client))->find(1);
+$client = (new OrderShowMockClient(['id' => 1]))->billing();
+$order  = (new \PlugAndPay\Sdk\Service\OrderService($client))->find(1);
 
 $billing = $order->billing();
 ```

@@ -326,10 +326,16 @@ $order = $service
 
 $payment = $order->payment();
 
-$orderId = $payment->orderId();
-$paidAt  = $payment->paidAt();
-$status  = $payment->status();
-$url     = $payment->url();
+$customerId    = $payment->customerId();
+$mandateId     = $payment->mandateId();
+$method        = $payment->method();
+$orderId       = $payment->orderId();
+$paidAt        = $payment->paidAt();
+$provider      = $payment->provider();
+$status        = $payment->status();
+$transactionId = $payment->transactionId();
+$type          = $payment->type();
+$url           = $payment->url();
 ```
 
 ### Tags
