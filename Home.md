@@ -12,10 +12,6 @@ Not all functionalities are present. If you're missing something, feel free to r
 
 //
 
-## Contribute
-
-//
-
 ## Authentication
 
 //
@@ -83,3 +79,59 @@ try {
     
 }
 ```
+
+## Mock Client
+
+### Guzzle Client
+
+Your test should always mock external services. For performance reasons, rate limit and for stability of your tests. Below you see an example where we mock the request of deleting an order. It is up to you which response you want to which request.
+
+```php
+$guzzleClient = new \GuzzleHttp\Client([
+    'handler' => function (Request $request) {
+        $path   = $request->getUri()->getPath();
+        $method = $request->getMethod();
+
+        if ($method === 'DELETE' && $path === '/v2/orders') {
+            return new \GuzzleHttp\Psr7\Response(204);
+        }
+
+        throw new Exception("No guzzle mock found for path $path and method $method");
+    },
+]);
+$client = new \PlugAndPay\Sdk\Service\Client(self::KEY, null, $guzzleClient);
+$service = new \PlugAndPay\Sdk\Service\OrderService($client);
+
+// ...
+```
+
+### Client with predefined responses
+
+The SDK uses predefined responses in the tests. Feel free to use that instead of mocking the Guzzle Client.
+
+```php
+use \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowClientMock;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderDestroyClientMock(Response::HTTP_NO_CONTENT, []);
+
+(new \PlugAndPay\Sdk\Service\OrderService($client))->delete(1);
+
+// ...
+```
+
+By using the methods on the client you can get additional responses:
+
+```php
+use \PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowClientMock;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = (new OrderShowClientMock(['id' => 1]))->billing();
+$order = (new \PlugAndPay\Sdk\Service\OrderService($client))->find(1);
+
+$billing = $order->billing();
+```
+
+## Contribute
+
+//
