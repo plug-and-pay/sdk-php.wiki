@@ -24,8 +24,8 @@ $invoiceStatus = $order->invoiceStatus();
 $mode          = $order->mode();
 $reference     = $order->reference();
 $source        = $order->source();
-$amount      = $order->amount();
-$amountWithTax         = $order->amountWithTax();
+$amount        = $order->amount();
+$amountWithTax = $order->amountWithTax();
 $updatedAt     = $order->updatedAt();
 ```
 
@@ -210,17 +210,17 @@ $order = $service
 
 $billing = $order->billing();
 
-$company      = $billing->company();
-$email        = $billing->email();
-$firstName    = $billing->firstName();
-$lastName     = $billing->lastName();
-$telephone    = $billing->telephone();
-$website      = $billing->website();
-$city         = $billing->address()->city();
-$country      = $billing->address()->country();
-$street       = $billing->address()->street();
-$houseNumber  = $billing->address()->houseNumber();
-$zipcode      = $billing->address()->zipcode();
+$company     = $billing->company();
+$email       = $billing->email();
+$firstName   = $billing->firstName();
+$lastName    = $billing->lastName();
+$telephone   = $billing->telephone();
+$website     = $billing->website();
+$city        = $billing->address()->city();
+$country     = $billing->address()->country();
+$street      = $billing->address()->street();
+$houseNumber = $billing->address()->houseNumber();
+$zipcode     = $billing->address()->zipcode();
 ```
 
 ### Comments
@@ -271,7 +271,8 @@ $id            = $item->id();
 $label         = $item->label();
 $productId     = $item->productId();
 $quantity      = $item->quantity();
-$amount      = $item->amount();
+$amount        = $item->amount();
+$amountWithTax = $item->amountWithTax();
 ```
 
 ### Payment
