@@ -14,18 +14,19 @@ $service = new OrderService($client);
 
 $order = $service->find(1);
 
+$amount        = $order->amount();
+$amountWithTax = $order->amountWithTax();
 $createdAt     = $order->createdAt();
 $deletedAt     = $order->deletedAt();
 $id            = $order->id();
 $invoiceNumber = $order->invoiceNumber();
+$invoiceStatus = $order->invoiceStatus();
 $isFirst       = $order->isFirst();
 $isHidden      = $order->isHidden();
-$invoiceStatus = $order->invoiceStatus();
+$taxExempt     = $order->taxExempt();
 $mode          = $order->mode();
 $reference     = $order->reference();
 $source        = $order->source();
-$amount        = $order->amount();
-$amountWithTax = $order->amountWithTax();
 $updatedAt     = $order->updatedAt();
 ```
 
@@ -48,6 +49,7 @@ $orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->ge
 ```php
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\OrderService;
+use \PlugAndPay\Sdk\Filters\OrderFilter;
 
 $client  = new Client($token);
 $service = new OrderService($client);
@@ -106,7 +108,6 @@ $client  = new Client($token);
 $service = new OrderService($client);
 $order = (new Order())
     ->setTaxExempt(TaxExempt::REVERSE)
-    ->setTaxIncluded(true)
     ->setHidden(false)
     ->setBilling((new Billing())
         ->setAddress((new Address())
@@ -178,6 +179,7 @@ use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
 $service = new OrderService($client);
+
 $orderId = 12;
 
 $service->delete($orderId)
@@ -188,11 +190,17 @@ By using the include method you can get more information. It is important that y
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
 
 $service
     ->include(
         OrderIncludes::BILLING,
         OrderIncludes::COMMENTS,
+        OrderIncludes::DISCOUNTS,
         OrderIncludes::ITEMS,
         OrderIncludes::PAYMENT,
         OrderIncludes::TAGS,
@@ -204,6 +212,13 @@ $service
 ### Billing
 
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
     ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::BILLING)
     ->find(1);
@@ -226,6 +241,13 @@ $zipcode     = $billing->address()->zipcode();
 ### Comments
 
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
     ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::COMMENTS)
     ->find(1);
@@ -241,7 +263,13 @@ $value     = $comment->value();
 ### Discount
 
 ```php
-/** @var \PlugAndPay\Sdk\Entity\Order $order */
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
     ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::DISCOUNTS)
     ->find(1);
@@ -259,6 +287,13 @@ $type     = $discount->type();
 ### Items
 
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
     ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::ITEMS)
     ->find(1);
@@ -278,6 +313,13 @@ $amountWithTax = $item->amountWithTax();
 ### Payment
 
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
     ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::PAYMENT)
     ->find(1);
@@ -293,8 +335,15 @@ $url     = $payment->url();
 ### Tags
 
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::TAGS)
+    ->include(OrderIncludes::TAGS)
     ->find(1);
 
 $tags = $order->tags();
@@ -303,8 +352,15 @@ $tags = $order->tags();
 ### Taxes
 
 ```php
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::TAXES)
+    ->include(OrderIncludes::TAXES)
     ->find(1);
 
 // All taxes
