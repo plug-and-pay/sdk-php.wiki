@@ -24,8 +24,8 @@ $invoiceStatus = $order->invoiceStatus();
 $mode          = $order->mode();
 $reference     = $order->reference();
 $source        = $order->source();
-$amount      = $order->amount()->value();
-$amountWithTax         = $order->amountWithTax()->value();
+$amount      = $order->amount();
+$amountWithTax         = $order->amountWithTax();
 $updatedAt     = $order->updatedAt();
 ```
 
@@ -94,7 +94,6 @@ use \PlugAndPay\Sdk\Entity\Billing;
 use \PlugAndPay\Sdk\Entity\Comment;
 use \PlugAndPay\Sdk\Entity\Contact;
 use \PlugAndPay\Sdk\Entity\Item;
-use \PlugAndPay\Sdk\Entity\Money;
 use \PlugAndPay\Sdk\Entity\Order;
 use \PlugAndPay\Sdk\Entity\Payment;
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -247,11 +246,11 @@ $order = $service
     ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::DISCOUNTS)
     ->find(1);
 
-$discount = $order->discounts()[0];
-// Or receive all discounts per item:
-$order->items()[0]->discounts()[0];
+$discount = $order->totalDiscounts()[0];
+// Or receive a discount from an item:
+$discount = $order->items()[0]->discounts()[0];
 
-$value    = $discount->amount()->value();
+$value    = $discount->amount();
 $currency = $discount->amount()->currency();
 $code     = $discount->code();
 $type     = $discount->type();
@@ -266,13 +265,13 @@ $order = $service
 
 $item = $order->items()[0];
 
-$discount      = $item->discounts()[0]->amount()->value();
+$discount      = $item->discounts()[0]->amount();
 $discountCode  = $item->discounts()[0]->code();
 $id            = $item->id();
 $label         = $item->label();
 $productId     = $item->productId();
 $quantity      = $item->quantity();
-$amount      = $item->amount()->value();
+$amount      = $item->amount();
 ```
 
 ### Payment
@@ -309,11 +308,11 @@ $order = $service
 
 // All taxes
 $tax = $order->taxes()[0];
-$tax->amount()->value()
+$tax->amount()
 $tax->rate()->percentage()
 
 // Tax per item
 $item              = $order->items()[0];
-$itemTaxValue      = $item->tax()->amount()->value();
+$itemTaxValue      = $item->tax()->amount();
 $itemTaxPercentage = $item->tax()->rate()->percentage();
 ```
