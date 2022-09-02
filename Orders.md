@@ -20,13 +20,13 @@ $createdAt     = $order->createdAt();
 $deletedAt     = $order->deletedAt();
 $id            = $order->id();
 $invoiceNumber = $order->invoiceNumber();
-$invoiceStatus = $order->invoiceStatus();
+$invoiceStatus = $order->invoiceStatus()->value;
 $isFirst       = $order->isFirst();
 $isHidden      = $order->isHidden();
-$taxExempt     = $order->taxExempt();
-$mode          = $order->mode();
+$taxExempt     = $order->taxExempt()->value;
+$mode          = $order->mode()->value;
 $reference     = $order->reference();
-$source        = $order->source();
+$source        = $order->source()->value;
 $updatedAt     = $order->updatedAt();
 ```
 
@@ -60,7 +60,7 @@ $orders = $service->get(function(OrderFilter $filter) {
       ->checkoutId(1234)
       ->contractId(1234)
       ->contractType(\PlugAndPay\Sdk\Enum\ContractType::SUBSCRIPTION)
-      ->country('NL')
+      ->country(\PlugAndPay\Sdk\Enum\CountryCode::from('NL'))
       ->direction(\PlugAndPay\Sdk\Enum\Direction::DESC)
       ->discountCode('sale123')
       ->email('maarten.veenstra@example.net')
@@ -112,7 +112,7 @@ $order = (new Order())
     ->setBilling((new Billing())
         ->setAddress((new Address())
             ->setCity('Rijnsburg')
-            ->setCountry('NL')
+            ->setCountry(\PlugAndPay\Sdk\Enum\CountryCode::from('NL'))
             ->setStreet('Koestraat')
             ->setHouseNumber('55 b')
             ->setZipcode('2231 JE')
@@ -135,7 +135,7 @@ $order = (new Order())
     ->setItems(
         [
             (new Item())
-                ->setAmount(new Money(10.))
+                ->setAmount(10.)
                 ->setLabel('the-label')
                 ->setQuantity(2)
                 ->setTaxByRateId(123)
@@ -232,7 +232,7 @@ $lastName    = $billing->lastName();
 $telephone   = $billing->telephone();
 $website     = $billing->website();
 $city        = $billing->address()->city();
-$country     = $billing->address()->country();
+$country     = $billing->address()->country()->value;
 $street      = $billing->address()->street();
 $houseNumber = $billing->address()->houseNumber();
 $zipcode     = $billing->address()->zipcode();
@@ -279,9 +279,8 @@ $discount = $order->totalDiscounts()[0];
 $discount = $order->items()[0]->discounts()[0];
 
 $value    = $discount->amount();
-$currency = $discount->amount()->currency();
 $code     = $discount->code();
-$type     = $discount->type();
+$type     = $discount->type()->value;
 ```
 
 ### Items
@@ -308,6 +307,7 @@ $productId     = $item->productId();
 $quantity      = $item->quantity();
 $amount        = $item->amount();
 $amountWithTax = $item->amountWithTax();
+$amountWithTax = $item->type()->value;
 ```
 
 ### Payment
@@ -328,13 +328,13 @@ $payment = $order->payment();
 
 $customerId    = $payment->customerId();
 $mandateId     = $payment->mandateId();
-$method        = $payment->method();
+$method        = $payment->method()->value;
 $orderId       = $payment->orderId();
 $paidAt        = $payment->paidAt();
-$provider      = $payment->provider();
-$status        = $payment->status();
+$provider      = $payment->provider()->value;
+$status        = $payment->status()->value;
 $transactionId = $payment->transactionId();
-$type          = $payment->type();
+$type          = $payment->type()->value;
 $url           = $payment->url();
 ```
 
