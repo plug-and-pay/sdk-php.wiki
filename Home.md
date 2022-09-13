@@ -4,6 +4,13 @@ This is a PHP SDK to make easier to communicate with the Plug&Pay API.
 
 Not all functionalities are present. If you're missing something, feel free to request it through our [Discord](https://discord.gg/PHuj4gnPX7) channel.
 
+## Authentication
+
+You can generate the API access token in the admin. You can use that token to create a client:
+```php
+$client = new Client('your_access_token');
+```
+
 ## Exceptions
 
 Your application will be better and more stable if you take the exceptions into account. It is therefore good to catch the errors when they arise. Then you can decide for yourself how you want to deal with the error.
