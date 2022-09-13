@@ -8,7 +8,7 @@ Not all functionalities are present. If you're missing something, feel free to r
 
 You can generate the API access token in the admin. You can use that token to create a client:
 ```php
-$client = new Client('your_access_token');
+$client = new \PlugAndPay\Sdk\Service\Client('your_access_token');
 ```
 
 ## Exceptions
