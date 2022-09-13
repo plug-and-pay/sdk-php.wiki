@@ -126,7 +126,3 @@ $order  = (new \PlugAndPay\Sdk\Service\OrderService($client))->find(1);
 
 $billing = $order->billing();
 ```
-
-## Contribute
-
-//
