@@ -23,5 +23,44 @@ $publicTitle      = $product->publicTitle();
 $sku              = $product->sku();
 $slug             = $product->slug();
 $title            = $product->title();
+$type             = $product->type();
+$updatedAt        = $product->updatedAt();
+```
 
+## Index
+To load more information see [Extra Information](#extra-information).
+
+```php
+use \PlugAndPay\Sdk\Enum\ProductIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
+
+$client  = new Client($token);
+$service = new ProductService($client);
+
+$products = $service->include(ProductIncludes::PRICING, ProductIncludes::SHIPPING)->get();
+```
+
+### Filter
+
+```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
+use \PlugAndPay\Sdk\Filters\ProductFilter;
+
+$client  = new Client($token);
+$service = new ProductService($client);
+
+$products = $service->get(function(ProductFilter $filter) {
+    $filter
+      ->direction(\PlugAndPay\Sdk\Enum\Direction::ASC)
+      ->hasLimitedStock(1)
+      ->isDeleted(1)
+      ->limit(10)
+      ->page(1)
+      ->q('Lorem')
+      ->sort(\PlugAndPay\Sdk\Enum\ProductSortType::ACTIVE_SUBSCRIPTIONS)
+      ->tag(['blauw', 'boek'])
+      ->type(\PlugAndPay\Sdk\Enum\ProductSortType::SUBSCRIPTION);
+});
 ```
