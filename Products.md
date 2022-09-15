@@ -64,3 +64,22 @@ $products = $service->get(function(ProductFilter $filter) {
       ->type(\PlugAndPay\Sdk\Enum\ProductSortType::SUBSCRIPTION);
 });
 ```
+
+## Extra Information
+By using the include method you can get more information. It is important that you only request the information you need.
+
+```php
+use \PlugAndPay\Sdk\Enum\ProductIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
+
+$client  = new Client($token);
+$service = new ProductService($client);
+
+$service
+    ->include(
+        ProductIncludes::PRICING,
+        ProductIncludes::SHIPPING,
+    )
+    ->find(1);
+```
