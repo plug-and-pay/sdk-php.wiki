@@ -185,7 +185,7 @@ $service = new OrderService($client);
 
 $orderId = 12;
 
-$service->delete($orderId)
+$service->delete($orderId);
 ```
 
 ## Extra Information
