@@ -65,6 +65,18 @@ $products = $service->get(function(ProductFilter $filter) {
 });
 ```
 
+## Destroy product
+```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
+
+$client  = new Client($token);
+$service = new ProductService($client);
+
+$productId = 12;
+
+$service->delete($productId);
+```
 ## Extra Information
 By using the include method you can get more information. It is important that you only request the information you need.
 
