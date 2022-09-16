@@ -172,6 +172,9 @@ $order = $service->update($orderId, function(Order $order) {
 ```
 
 ## Destroy Order
+On success: nothing is returned
+Not found: NotFoundException exception is thrown
+Not authenticated: UnauthenticatedException exception is thrown
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
