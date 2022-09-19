@@ -73,11 +73,28 @@ use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\ProductService;
 
 $product = (new Product())
-    ->setTitle('Lorem Ipsum')
+    ->setDescription('natoque penatibus et magnis dis parturient montes')
+    ->setPhysical(true)
+    ->setLedger(8001)
+    ->setPublicTitle('Penatibus')
+    ->setSku('70291520')
+    ->setSlug('natoque-penatibus')
     ->setStock((new Stock())
         ->setEnabled(true)
         ->setHidden(false)
         ->setValue(10)
+    )
+    ->setTitle('Lorem Ipsum')
+    ->setType(ProductType::ONE_OFF)
+    ->setPricing((new Pricing())
+        ->setShipping((new Shipping())
+            ->setAmount(10.50)
+        )
+        ->setTax((new PricingTax())
+            ->setRate((new TaxRate())
+                ->setId(1)
+            )
+        )
     );
 
 $product = $service->create($product);
