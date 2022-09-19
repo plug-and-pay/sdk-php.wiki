@@ -64,6 +64,25 @@ $products = $service->get(function(ProductFilter $filter) {
       ->type(\PlugAndPay\Sdk\Enum\ProductSortType::SUBSCRIPTION);
 });
 ```
+## Create Product
+When creating an product, to load more information see [Extra Information](#extra-information).
+
+```php
+use \PlugAndPay\Sdk\Entity\Product;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
+
+$product = (new Product())
+    ->setTitle('Lorem Ipsum')
+    ->setStock((new Stock())
+        ->setEnabled(true)
+        ->setHidden(false)
+        ->setValue(10)
+    );
+
+$product = $service->create($product);
+$productId = $product->id();
+```
 
 ## Destroy product
 ```php
