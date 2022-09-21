@@ -6,25 +6,43 @@ For how to handle the exceptions correctly, see [Exceptions](https://github.com/
 To load more information see [Extra Information](#extra-information).
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
+$client = new Client(self::KEY, self::URL);
+$service = new ProductService($client);
+$product = (new Product())
+    ->setCreatedAt(new DateTimeImmutable())
+    ->setDeletedAt(new DateTimeImmutable())
+    ->setDescription('natoque penatibus et magnis dis parturient montes')
+    ->setPhysical(true)
+    ->setLedger(8001)
+    ->setPricing((new Pricing)
+        ->setTaxIncluded(true)
+        ->setShipping((new Shipping)
+            ->setAmount(100.00)
+        )
+        ->setTax((new PricingTax)
+            ->setRate((new TaxRate)
+                ->setId(1)
+                ->setPercentage(21)
+            )
+            ->setProfile((new TaxProfile)
+                ->setRates([12, 21, 36])
+            )
+        )
+    )
+    ->setPublicTitle('Penatibus')
+    ->setSku('70291520')
+    ->setSlug('natoque-penatibus')
+    ->setStock((new Stock())
+        ->setEnabled(true)
+        ->setHidden(false)
+        ->setValue(10)
+    )
+    ->setTitle('Lorem Ipsum')
+    ->setType(ProductType::ONE_OFF)
+    ->setUpdatedAt(new DateTimeImmutable());
 
-$client  = new Client($token);
-$service = new OrderService($client);
-
-$product = $service->find(1);
-
-$createdAt        = $product->createdAt();
-$deletedAt        = $product->deletedAt();
-$description      = $product->description();
-$id               = $product->id();
-$isPhysical       = $product->IsPhysical();
-$publicTitle      = $product->publicTitle();
-$sku              = $product->sku();
-$slug             = $product->slug();
-$title            = $product->title();
-$type             = $product->type();
-$updatedAt        = $product->updatedAt();
+$product = $service->create($product);
+$productId = $product->id();
 ```
 
 ## Index
