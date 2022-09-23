@@ -123,11 +123,12 @@ $productId = $product->id();
 ```
 
 ## Update product
-See [Extra Information](https://github.com/plug-and-pay/sdk-php/wiki/Products#extra-information) to load more information in your response. For now, you cannot update order items and discounts.
-```php
 
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
 use PlugAndPay\Sdk\Entity\Product;
-use PlugAndPay\Sdk\Exception\RelationNotLoadedException;
+use PlugAndPay\Sdk\Exception\DecodeResponseException;
 
 $client  = new Client($token);
 $service = new ProductService($client);
@@ -135,7 +136,7 @@ $productId = 12;
 
 try {
     $service->update(
-        self::PRODUCT_ID,
+        productId,
         fn(Product $product) => $product
             ->setStock((new Stock())
                 ->setHidden(true)
@@ -143,7 +144,7 @@ try {
                 ->setValue(100)
             )
     );
-} catch (RelationNotLoadedException $e) {
+} catch (DecodeResponseException $e) {
     // Do your exception handling
 }
 ```
