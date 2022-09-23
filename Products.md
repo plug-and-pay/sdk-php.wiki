@@ -90,6 +90,9 @@ use \PlugAndPay\Sdk\Entity\Product;
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\ProductService;
 
+$client  = new Client($token);
+$service = new ProductService($client);
+
 $product = (new Product())
     ->setDescription('natoque penatibus et magnis dis parturient montes')
     ->setPhysical(true)
@@ -117,6 +120,32 @@ $product = (new Product())
 
 $product = $service->create($product);
 $productId = $product->id();
+```
+
+## Update product
+See [Extra Information](https://github.com/plug-and-pay/sdk-php/wiki/Products#extra-information) to load more information in your response. For now, you cannot update order items and discounts.
+```php
+
+use PlugAndPay\Sdk\Entity\Product;
+use PlugAndPay\Sdk\Exception\RelationNotLoadedException;
+
+$client  = new Client($token);
+$service = new ProductService($client);
+$productId = 12;
+
+try {
+    $service->update(
+        self::PRODUCT_ID,
+        fn(Product $product) => $product
+            ->setStock((new Stock())
+                ->setHidden(true)
+                ->setEnabled(true)
+                ->setValue(100)
+            )
+    );
+} catch (RelationNotLoadedException $e) {
+    // Do your exception handling
+}
 ```
 
 ## Destroy product
