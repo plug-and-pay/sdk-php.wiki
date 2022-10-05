@@ -2,8 +2,32 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
+## Index
+
+The OrderService->get() method can extract all Order models.
+
+The OrderService->include() method extracts model relation values.
+
+```php
+$client = new Client(self::KEY, self::URL);
+$service = new OrderService($client);
+
+$orders = $service->include(
+    OrderIncludes::BILLING,
+    OrderIncludes::COMMENTS,
+    OrderIncludes::DISCOUNTS,
+    OrderIncludes::ITEMS,
+    OrderIncludes::PAYMENT,
+    OrderIncludes::TAGS,
+    OrderIncludes::TAXES,
+)->get();
+```
+
 ## Show
-To load more information see [Extra Information](#extra-information).
+
+The OrderService->find() method can extract a single Order model.
+
+The OrderService->include() method extracts model relation values.
 
 ```php
 use \PlugAndPay\Sdk\Service\Client;
@@ -12,7 +36,15 @@ use \PlugAndPay\Sdk\Service\OrderService;
 $client  = new Client($token);
 $service = new OrderService($client);
 
-$order = $service->find(1);
+$order = $service->include(
+    OrderIncludes::BILLING,
+    OrderIncludes::COMMENTS,
+    OrderIncludes::DISCOUNTS,
+    OrderIncludes::ITEMS,
+    OrderIncludes::PAYMENT,
+    OrderIncludes::TAGS,
+    OrderIncludes::TAXES,
+)->find(1);
 
 $amount        = $order->amount();
 $amountWithTax = $order->amountWithTax();
@@ -30,18 +62,191 @@ $source        = $order->source()->value;
 $updatedAt     = $order->updatedAt();
 ```
 
-## Index
-To load more information see [Extra Information](#extra-information).
+## Store Order
+
+The OrderService->create() method can store a single Order model to the Plug and Pay dashboard.
 
 ```php
+use \PlugAndPay\Sdk\Entity\Address;
+use \PlugAndPay\Sdk\Entity\Billing;
+use \PlugAndPay\Sdk\Entity\Comment;
+use \PlugAndPay\Sdk\Entity\Contact;
+use \PlugAndPay\Sdk\Entity\Item;
+use \PlugAndPay\Sdk\Entity\Order;
+use \PlugAndPay\Sdk\Entity\Payment;
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Enum\PaymentStatus;
+use \PlugAndPay\Sdk\Enum\TaxExempt;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client = new Client($token);
+$service = new OrderService($client);
+
+$taxRate = (new TaxRate)
+    ->setCountry(CountryCode::NL)
+    ->setPercentage(21);
+
+$tax = (new Tax())
+    ->setAmount(21)
+    ->setRate($taxRate);
+
+$payment = (new Payment)
+    ->setCustomerId('asdasd')
+    ->setMandateId('asdasdas')
+    ->setMethod(PaymentMethod::APPLEPAY)
+    ->setOrderId(1)
+    ->setPaidAt(new DateTimeImmutable('2022-01-01'))
+    ->setProvider(PaymentProvider::MOLLIE)
+    ->setStatus(PaymentStatus::PAID)
+    ->setTransactionId('123456-mollie')
+    ->setType(PaymentType::MANUAL)
+    ->setUrl('https://www.cool-item.com');
+
+$discount = (new Discount())
+    ->setAmount(10)
+    ->setCode('123456-discount-code')
+    ->setType(DiscountType::PROMOTION);
+
+$itemOne = (new Item())
+    ->setProductId(1)
+    ->setAmount(100)
+    ->setTotal(121)
+    ->setDiscounts([$discount]);
+
+$itemTwo = (new Item())
+    ->setProductId(2)
+    ->setAmount(242)
+    ->setTotal(121)
+    ->setDiscounts([$discount]);
+
+$contact = (new Contact())
+    ->setCompany('IMU')
+    ->setEmail('testing@plugandpay.nl')
+    ->setFirstName('test')
+    ->setLastName('the tester')
+    ->setTelephone('06-81945028')
+    ->setWebsite('https://www.plugandpay.nl');
+
+$address = (new Address())
+    ->setCity('Amersfoort')
+    ->setCountry(CountryCode::NL)
+    ->setStreet('teststreet')
+    ->setHouseNumber('230-1')
+    ->setZipcode('2323DD');
+
+$commentOne = (new Comment())->setValue('Comment One');
+$commentTwo = (new Comment())->setValue('Comment Two');
+
+$billing = (new OrderBilling())
+    ->setAddress($address)
+    ->setContact($contact);
+
+$order = (new Order)
+    ->setAmount(100)
+    ->setTotal(121)
+    ->setBilling($billing)
+    ->setComments([
+        $commentOne,
+        $commentTwo,
+    ])
+    ->setTotalDiscounts([$discount])
+    ->setHidden(false)
+    ->setItems([
+        $itemOne,
+        $itemTwo,
+    ])
+    ->setMode(Mode::TEST)
+    ->setPayment($payment)
+    ->setReference('123456789')
+    ->setSource(Source::API)
+    ->setTags([
+        'first',
+        'second',
+        'third',
+        'fourth',
+    ])
+    ->setTaxExempt(TaxExempt::NONE)
+    ->setTaxes([$tax])
+    ->setCreatedAt(new DateTimeImmutable('2021'));
+
+$order = $service->include(
+    OrderIncludes::BILLING,
+    OrderIncludes::COMMENTS,
+    OrderIncludes::DISCOUNTS,
+    OrderIncludes::ITEMS,
+    OrderIncludes::PAYMENT,
+    OrderIncludes::TAGS,
+    OrderIncludes::TAXES,
+)->create($order);
+
+$orderId = $order->id();
+```
+
+## Update Order
+
+The OrderService->update() method can update a single Order model to the Plug and Pay dashboard.
+
+```php
+use \PlugAndPay\Sdk\Entity\Order;
+use \PlugAndPay\Sdk\Enum\OrderIncludes;
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
+$client = new Client($token);
+$service = new OrderService($client);
+
+$order = $service->include(
+    OrderIncludes::BILLING,
+    OrderIncludes::COMMENTS,
+    OrderIncludes::DISCOUNTS,
+    OrderIncludes::ITEMS,
+    OrderIncludes::PAYMENT,
+    OrderIncludes::TAGS,
+    OrderIncludes::TAXES,
+)->update(14, function (Order $order) {
+    $order->setAmount(1000.00);
+    $order->setTotal(1210.00);
+
+    // Billing Address
+    $order->billing()->address()->setCity('Utrecht');
+    $order->billing()->address()->setCountry(CountryCode::AL);
+    $order->billing()->address()->setStreet('Sesamstraat');
+    $order->billing()->address()->setHouseNumber('123');
+    $order->billing()->address()->setZipcode('123');
+
+    // Billing Contact
+    $order->billing()->contact()->setCompany('New Company');
+    $order->billing()->contact()->setEmail('new@plugandpay.nl');
+    $order->billing()->contact()->setFirstName('First');
+    $order->billing()->contact()->setLastName('Last');
+    $order->billing()->contact()->setTelephone('0612345678');
+    $order->billing()->contact()->setWebsite('https://www.new-website.com');
+
+    $order->setFirst(false);
+    $order->setHidden(true);
+    $order->setMode(Mode::LIVE);
+    $order->setReference('new-reference-123');
+    $order->setTaxExempt(TaxExempt::REVERSE);
+});
+```
+
+## Destroy Order
+
+The OrderService->delete() method can delete a single Order model from the Plug and Pay dashboard.
+
+On success: nothing is returned
+Not found: NotFoundException exception is thrown
+Not authenticated: UnauthenticatedException exception is thrown
+
+```php
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
-$orders = $service->include(OrderIncludes::BILLING, OrderIncludes::COMMENTS)->get();
+$service->delete(12);
 ```
 
 ### Filter
@@ -87,109 +292,10 @@ $orders = $service->get(function(OrderFilter $filter) {
 });
 ```
 
-## Create Order
-When creating an order, to load more information see [Extra Information](#extra-information).
-
-```php
-use \PlugAndPay\Sdk\Entity\Address;
-use \PlugAndPay\Sdk\Entity\Billing;
-use \PlugAndPay\Sdk\Entity\Comment;
-use \PlugAndPay\Sdk\Entity\Contact;
-use \PlugAndPay\Sdk\Entity\Item;
-use \PlugAndPay\Sdk\Entity\Order;
-use \PlugAndPay\Sdk\Entity\Payment;
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Enum\PaymentStatus;
-use \PlugAndPay\Sdk\Enum\TaxExempt;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
-
-$client  = new Client($token);
-$service = new OrderService($client);
-$order = (new Order())
-    ->setTaxExempt(TaxExempt::REVERSE)
-    ->setHidden(false)
-    ->setBilling((new Billing())
-        ->setAddress((new Address())
-            ->setCity('Rijnsburg')
-            ->setCountry(\PlugAndPay\Sdk\Enum\CountryCode::from('NL'))
-            ->setStreet('Koestraat')
-            ->setHouseNumber('55 b')
-            ->setZipcode('2231 JE')
-        )
-        ->setContact((new Contact())
-            ->setCompany('RosLie B.V.')
-            ->setEmail('test@test.nl')
-            ->setFirstName('Bilal')
-            ->setLastName('de Wit')
-            ->setTelephone('0678786754')
-            ->setWebsite('roslie.nl')
-            ->setVatIdNumber('NL000099998B57')
-        )
-    )
-    ->setComments(
-        [
-            (new Comment())->setValue('the comment'),
-        ]
-    )
-    ->setItems(
-        [
-            (new Item())
-                ->setAmount(10.)
-                ->setLabel('the-label')
-                ->setQuantity(2)
-                ->setTaxByRateId(123)
-                ->setProductId(123),
-        ]
-    )
-    ->setPayment((new Payment())
-        ->setStatus(PaymentStatus::PROCESSING))
-    )
-    ->setTags(['first_tag', 'second_tag']);
-
-$order = $service->create($order);
-$orderId = $order->id();
-```
-
-## Update Order
-See [Extra Information](#extra-information) to load more information in your response. For now, you cannot update order items and discounts.
-
-```php
-use \PlugAndPay\Sdk\Entity\Order;
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
-
-$client  = new Client($token);
-$service = new OrderService($client);
-$orderId = 12;
-
-$order = $service->update($orderId, function(Order $order) {
-    $order->setTags(['first_tag', 'second_tag']);
-    $order->payment()->setStatus(PaymentStatus::PROCESSING);
-    $order->billing()->contact()->setEmail('rosalie39@example.net');
-})
-```
-
-## Destroy Order
-On success: nothing is returned
-Not found: NotFoundException exception is thrown
-Not authenticated: UnauthenticatedException exception is thrown
-
-```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
-
-$client  = new Client($token);
-$service = new OrderService($client);
-
-$orderId = 12;
-
-$service->delete($orderId);
-```
-
 ## Extra Information
-By using the include method you can get more information. It is important that you only request the information you need.
+
+By using the include method you can get more information. It is important that you only request the information you
+need.
 
 ```php
 use \PlugAndPay\Sdk\Enum\OrderIncludes;
