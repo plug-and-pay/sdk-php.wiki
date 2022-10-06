@@ -16,7 +16,7 @@ use PlugAndPay\Sdk\Enum\TaxRateIncludes;
 $client = new Client($token);
 $service = new TaxRateService($client);
 
-$subscriptions = $service->include(
+$taxRates = $service->include(
     TaxRateIncludes::COUNTRY,
 )->get();
 ```
