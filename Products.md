@@ -199,7 +199,7 @@ $productId = 12;
 
 try {
     $service->update(
-        productId,
+        $productId,
         fn(Product $product) => $product
             ->setStock((new Stock())
                 ->setHidden(true)
