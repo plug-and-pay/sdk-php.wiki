@@ -22,6 +22,9 @@ $payment = $service->find($paymentId);
 The OrderPaymentService->update() method can extract a single Order Payment model.
 
 ```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderPaymentService;
+
 $client = new Client($token);
 $service = new OrderPaymentService($client);
 

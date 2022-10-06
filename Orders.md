@@ -11,6 +11,7 @@ The OrderService->include() method extracts model relation values.
 ```php
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client = new Client($token);
 $service = new OrderService($client);
@@ -35,10 +36,12 @@ The OrderService->include() method extracts model relation values.
 ```php
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service->include(
     OrderIncludes::BILLING,
     OrderIncludes::COMMENTS,
@@ -47,7 +50,7 @@ $order = $service->include(
     OrderIncludes::PAYMENT,
     OrderIncludes::TAGS,
     OrderIncludes::TAXES,
-)->find(1);
+)->find($orderId);
 
 $amount        = $order->amount();
 $amountWithTax = $order->amountWithTax();
@@ -70,6 +73,9 @@ $updatedAt     = $order->updatedAt();
 The OrderService->create() method can store a single Order model to the Plug and Pay dashboard.
 
 ```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Entity\Address;
 use PlugAndPay\Sdk\Entity\Billing;
 use PlugAndPay\Sdk\Entity\Comment;
@@ -187,10 +193,10 @@ $orderId = $order->id();
 The OrderService->update() method can update a single Order model to the Plug and Pay dashboard.
 
 ```php
-use PlugAndPay\Sdk\Entity\Order;
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Entity\Order;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client = new Client($token);
 $service = new OrderService($client);
@@ -306,25 +312,23 @@ By using the include method you can get more information. It is important that y
 need.
 
 ```php
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$service
-    ->include(
-        OrderIncludes::BILLING,
-        OrderIncludes::COMMENTS,
-        OrderIncludes::DISCOUNTS,
-        OrderIncludes::ITEMS,
-        OrderIncludes::PAYMENT,
-        OrderIncludes::TAGS,
-        OrderIncludes::TAXES,
-    )
-    ->find($orderId);
+$service->include(
+    OrderIncludes::BILLING,
+    OrderIncludes::COMMENTS,
+    OrderIncludes::DISCOUNTS,
+    OrderIncludes::ITEMS,
+    OrderIncludes::PAYMENT,
+    OrderIncludes::TAGS,
+    OrderIncludes::TAXES,
+)->find($orderId);
 ```
 
 ### Billing
@@ -333,15 +337,15 @@ $service
 use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
-use PlugAndPay\Sdk\Enum\\OrderIncludes;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::BILLING)
-    ->find($orderId);
+$order = $service->include(
+    OrderIncludes::BILLING
+)->find($orderId);
 
 $billing = $order->billing();
 
@@ -361,7 +365,6 @@ $zipcode     = $billing->address()->zipcode();
 ### Comments
 
 ```php
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -370,9 +373,9 @@ $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::COMMENTS)
-    ->find($orderId);
+$order = $service->include(
+    OrderIncludes::COMMENTS
+)->find($orderId);
 
 $comment = $order->comments()[0];
 
@@ -385,7 +388,6 @@ $value     = $comment->value();
 ### Discount
 
 ```php
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -394,9 +396,9 @@ $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::DISCOUNTS)
-    ->find($orderId);
+$order = $service->include(
+    OrderIncludes::DISCOUNTS
+)->find($orderId);
 
 $discount = $order->totalDiscounts()[0];
 // Or receive a discount from an item:
@@ -410,7 +412,6 @@ $type     = $discount->type()->value;
 ### Items
 
 ```php
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -419,9 +420,9 @@ $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::ITEMS)
-    ->find($orderId);
+$order = $service->include(
+    OrderIncludes::ITEMS
+)->find($orderId);
 
 $item = $order->items()[0];
 
@@ -439,7 +440,6 @@ $amountWithTax = $item->type()->value;
 ### Payment
 
 ```php
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -448,9 +448,9 @@ $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::PAYMENT)
-    ->find($orderId);
+$order = $service->include(
+    OrderIncludes::PAYMENT
+)->find($orderId);
 
 $payment = $order->payment();
 
@@ -469,7 +469,6 @@ $url           = $payment->url();
 ### Tags
 
 ```php
-use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
@@ -478,9 +477,9 @@ $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::TAGS)
-    ->find($orderId);
+$order = $service ->include(
+    OrderIncludes::TAGS
+)->find($orderId);
 
 $tags = $order->tags();
 ```
@@ -488,17 +487,17 @@ $tags = $order->tags();
 ### Taxes
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
 $orderId = 1;
-$order = $service
-    ->include(OrderIncludes::TAXES)
-    ->find($orderId);
+$order = $service->include(
+    OrderIncludes::TAXES
+)->find($orderId);
 
 // All taxes
 $tax = $order->taxes()[0];

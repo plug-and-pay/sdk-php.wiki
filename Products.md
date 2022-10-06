@@ -238,8 +238,9 @@ use PlugAndPay\Sdk\Enum\ProductIncludes;
 $client  = new Client($token);
 $service = new ProductService($client);
 
+$productId = 1;
 $service->include(
     ProductIncludes::PRICING,
     ProductIncludes::SHIPPING,
-)->find(1);
+)->find($productId);
 ```
