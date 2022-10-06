@@ -9,8 +9,9 @@ The ProductService->get() method extracts all Product models.
 The ProductService->include() method extracts model relation values.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Enum\ProductIncludes;
 
 $client = new Client($token);
 $service = new ProductService($client);
@@ -28,16 +29,18 @@ The ProductService->find() method extracts one Product models.
 The ProductService->include() method extracts model relation values.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Enum\ProductIncludes;
 
 $client = new Client($token);
 $service = new ProductService($client);
 
+$productId = 1;
 $product = $service->include(
     ProductIncludes::PRICING,
     ProductIncludes::TAX_RATES,
-)->find(1);
+)->find($productId);
 ```
 
 ## Store
@@ -47,16 +50,30 @@ The ProductService->create() method stores one Product model to the Plug and Pay
 The ProductService->include() method extracts model relation values.
 
 ```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Entity\Stock;
+use PlugAndPay\Sdk\Entity\TaxRate;
+use PlugAndPay\Sdk\Entity\PricingTax;
+use PlugAndPay\Sdk\Entity\Shipping;
+use PlugAndPay\Sdk\Entity\PriceTier;
+use PlugAndPay\Sdk\Entity\PriceRegular;
+use PlugAndPay\Sdk\Entity\PriceFirst;
+use PlugAndPay\Sdk\Entity\Price;
+use PlugAndPay\Sdk\Entity\ProductPricing;
+use PlugAndPay\Sdk\Entity\Product;
+use PlugAndPay\Sdk\Enum\ProductIncludes;
+
 $client = new Client($token);
 $service = new ProductService($client);
 
 $stock = (new Stock())
     ->setEnabled(true)
     ->setHidden(false)
-    ->setValue(420);
+    ->setValue(100);
 
 $taxRate = (new TaxRate())
-    ->setId(56);
+    ->setId(1);
 
 $pricingTax = (new PricingTax())
     ->setRate($taxRate);
@@ -83,14 +100,20 @@ $priceOne = (new Price())
     ->setRegular($priceRegular)
     ->setInterval(Interval::QUARTERLY)
     ->setSuggested(true)
-    ->setTiers([$tierOne, $tierTwo]);
+    ->setTiers([
+        $tierOne,
+        $tierTwo,
+    ]);
 
 $priceTwo = (new Price())
     ->setFirst($priceFirst)
     ->setRegular($priceRegular)
     ->setInterval(Interval::MONTHLY)
     ->setSuggested(true)
-    ->setTiers([$tierOne, $tierTwo]);
+    ->setTiers([
+        $tierOne,
+        $tierTwo,
+    ]);
 
 $productPricing = (new ProductPricing())
     ->setTaxIncluded(true)
@@ -104,7 +127,7 @@ $product = (new Product)
     ->setPhysical(true)
     ->setPricing($productPricing)
     ->setPublicTitle('Lorem Ipsum')
-    ->setSku('123-sku-sub')
+    ->setSku('123-sku')
     ->setSlug('lorem-ipsum')
     ->setStock($stock)
     ->setTitle('Lorem Ipsum')
@@ -121,37 +144,43 @@ $product = $service->include(
 To load more information see [Extra Information](#extra-information).
 
 ```php
-use \PlugAndPay\Sdk\Enum\ProductIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Enum\ProductIncludes;
 
 $client  = new Client($token);
 $service = new ProductService($client);
 
-$products = $service->include(ProductIncludes::PRICING, ProductIncludes::SHIPPING)->get();
+$products = $service->include(
+    ProductIncludes::PRICING,
+    ProductIncludes::TAX_RATES
+)->get();
 ```
 
 ### Filter
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
-use \PlugAndPay\Sdk\Filters\ProductFilter;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Filters\ProductFilter;
+use PlugAndPay\Sdk\Enum\Direction;
+use PlugAndPay\Sdk\Enum\ProductSortType;
+use PlugAndPay\Sdk\Enum\ContractType;
 
 $client  = new Client($token);
 $service = new ProductService($client);
 
-$products = $service->get(function(ProductFilter $filter) {
+$products = $service->get(function (ProductFilter $filter) {
     $filter
-      ->direction(\PlugAndPay\Sdk\Enum\Direction::ASC)
-      ->hasLimitedStock(1)
-      ->isDeleted(1)
-      ->limit(10)
-      ->page(1)
-      ->q('Lorem')
-      ->sort(\PlugAndPay\Sdk\Enum\ProductSortType::ACTIVE_SUBSCRIPTIONS)
-      ->tag(['blauw', 'boek'])
-      ->type(\PlugAndPay\Sdk\Enum\ProductSortType::SUBSCRIPTION);
+        ->direction(Direction::ASC)
+        ->hasLimitedStock(1)
+        ->isDeleted(1)
+        ->limit(10)
+        ->page(1)
+        ->q('Lorem')
+        ->sort(ProductSortType::ACTIVE_SUBSCRIPTIONS)
+        ->tag(['blue', 'book'])
+        ->type(ContractType::SUBSCRIPTION);
 });
 ```
 
@@ -161,6 +190,7 @@ $products = $service->get(function(ProductFilter $filter) {
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\ProductService;
 use PlugAndPay\Sdk\Entity\Product;
+use PlugAndPay\Sdk\Entity\Stock;
 use PlugAndPay\Sdk\Exception\DecodeResponseException;
 
 $client  = new Client($token);
@@ -185,14 +215,13 @@ try {
 ## Destroy product
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
 
 $client  = new Client($token);
 $service = new ProductService($client);
 
 $productId = 12;
-
 $service->delete($productId);
 ```
 
@@ -202,17 +231,15 @@ By using the include method you can get more information. It is important that y
 need.
 
 ```php
-use \PlugAndPay\Sdk\Enum\ProductIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Enum\ProductIncludes;
 
 $client  = new Client($token);
 $service = new ProductService($client);
 
-$service
-    ->include(
-        ProductIncludes::PRICING,
-        ProductIncludes::SHIPPING,
-    )
-    ->find(1);
+$service->include(
+    ProductIncludes::PRICING,
+    ProductIncludes::SHIPPING,
+)->find(1);
 ```

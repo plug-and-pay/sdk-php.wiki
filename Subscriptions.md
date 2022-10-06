@@ -9,10 +9,11 @@ The SubscriptionService->get() method can extract all Order models.
 The SubscriptionService->include() method extracts model relation values.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
 
- $client = new Client($token);
+$client = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptions = $service->include(
@@ -31,10 +32,11 @@ The OrderService->find() method can extract a single Order model.
 The OrderService->include() method extracts model relation values.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
 
-$client = new Client(self::KEY, self::URL);
+$client = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 40;
@@ -66,6 +68,21 @@ $trial       = $subscription->trial();
 The SubscriptionService->create() method can store a single Order model to the Plug and Pay dashboard.
 
 ```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
+use PlugAndPay\Sdk\Entity\SubscriptionTrial;
+use PlugAndPay\Sdk\Entity\SubscriptionPaymentOptions;
+use PlugAndPay\Sdk\Entity\SubscriptionBillingSchedule;
+use PlugAndPay\Sdk\Entity\Contact;
+use PlugAndPay\Sdk\Entity\Address;
+use PlugAndPay\Sdk\Entity\SubscriptionBilling;
+use PlugAndPay\Sdk\Entity\Product;
+use PlugAndPay\Sdk\Entity\TaxRate;
+use PlugAndPay\Sdk\Entity\Discount;
+use PlugAndPay\Sdk\Entity\SubscriptionPricing;
+use PlugAndPay\Sdk\Entity\Subscription;
+
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
@@ -119,10 +136,6 @@ $product = (new Product)
 $rate = (new TaxRate)
     ->setId(57);
 
-$tax = (new Tax)
-    ->setAmount(2.10)
-    ->setRate($rate);
-
 $discount = (new Discount())
     ->setAmount(100)
     ->setAmountWithTax(121.00)
@@ -143,7 +156,11 @@ $subscription = (new Subscription())
     ->setStatus(SubscriptionStatus::ACTIVE)
     ->setSource(Source::API)
     ->setBilling($subscriptionBilling)
-    ->setTags(['first', 'second', 'third'])
+    ->setTags([
+        'first',
+        'second',
+        'third',
+    ])
     ->setTrial($subscriptionTrial);
 
 $subscription = $service->include(
@@ -163,13 +180,26 @@ $subscriptionId = $subscription->id();
 The OrderService->update() method can update a single Order model to the Plug and Pay dashboard.
 
 ```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\Mode;
+use PlugAndPay\Sdk\Enum\SubscriptionStatus;
+use PlugAndPay\Sdk\Enum\Source;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\PaymentProvider;
+use PlugAndPay\Sdk\Enum\PaymentType;
+
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
-$subscriptionId = 53;
-$subscription = $service->include()->update($subscriptionId, function (Subscription $subscription) {
+$subscriptionId = 1;
+$subscription = $service->update($subscriptionId, function (Subscription $subscription) {
     $subscription->setMode(Mode::LIVE);
-    $subscription->setTags(['first', 'second', 'third']);
+    $subscription->setTags([
+        'first',
+        'second',
+        'third'
+    ]);
     $subscription->setStatus(SubscriptionStatus::ACTIVE);
     $subscription->setSource(Source::API);
 
@@ -231,8 +261,8 @@ Not found: NotFoundException exception is thrown
 Not authenticated: UnauthenticatedException exception is thrown
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
 
 $client  = new Client($token);
 $service = new SubscriptionService($client);
@@ -247,40 +277,40 @@ By using the include method you can get more information. It is important that y
 need.
 
 ```php
-use \PlugAndPay\Sdk\Enum\SubscriptionIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SusbcriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SusbcriptionService;
 
 $client  = new Client($token);
 $service = new SusbcriptionService($client);
 
-$service
-    ->include(
-        SubscriptionIncludes::PRICING,
-        SubscriptionIncludes::BILLING,
-        SubscriptionIncludes::META,
-        SubscriptionIncludes::PRODUCT,
-        SubscriptionIncludes::TAGS,
-        SubscriptionIncludes::TRIAL,
-    );
+$service->include(
+    SubscriptionIncludes::PRICING,
+    SubscriptionIncludes::BILLING,
+    SubscriptionIncludes::META,
+    SubscriptionIncludes::PRODUCT,
+    SubscriptionIncludes::TAGS,
+    SubscriptionIncludes::TRIAL,
+);
 ```
 
 ### Billing
 
 ```php
-use \PlugAndPay\Sdk\Enum\SubscriptionIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
 
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 1;
-$subscription = $service
-    ->include(SubscriptionIncludes::BILLING)
-    ->find($subscriptionId);
+$subscription = $service=->include(
+    SubscriptionIncludes::BILLING
+)->find($subscriptionId);
 
 $address     = $subscription->address();
+
 $city        = $address->city();
 $country     = $address->country()->value;
 $street      = $address->street();
@@ -288,6 +318,7 @@ $houseNumber = $address->houseNumber();
 $zipcode     = $address->zipCode();
 
 $contact     = $subscription->contact();
+
 $company     = $contact->company();
 $email       = $contact->email();
 $firstName   = $contact->firstName();
@@ -297,6 +328,7 @@ $vatIdNumber = $contact->vatIdNumber();
 $website     = $contact->website();
 
 $schedule      = $subscription->schedule();
+
 $interval      = $schedule->interal()->value;
 $last          = $schedule->last();
 $lastAt        = $schedule->lastAt()->format;
@@ -308,6 +340,7 @@ $remaining     = $schedule->remaining();
 $terminationAt = $schedule->terminationAt()->format;
 
 $paymentOptions = $subscription->paymentOptions();
+
 $customerId     = $paymentOptions->customerId();
 $mandateId      = $paymentOptions->mandateId();
 $provider       = $paymentOptions->provider()->value;
@@ -320,19 +353,20 @@ $name           = $paymentOptions->name();
 ### Pricing
 
 ```php
-use \PlugAndPay\Sdk\Enum\SubscriptionIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
 
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 1;
-$subscription = $service
-    ->include(SubscriptionIncludes::PRICING)
-    ->find($subscriptionId);
+$subscription = $service=->include(
+    SubscriptionIncludes::PRICING
+)->find($subscriptionId);
 
 $pricing       = $subscription->pricing();
+
 $amount        = $pricing->amount();
 $amountWithTax = $pricing->amountWithTax();
 $discounts     = $pricing->discounts();
@@ -344,17 +378,17 @@ $isTaxIncluded = $pricing->isTaxIncluded();
 ### Product
 
 ```php
-use \PlugAndPay\Sdk\Enum\SubscriptionIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
 
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 1;
-$subscription = $service
-    ->include(SubscriptionIncludes::PRODUCT)
-    ->find($subscriptionId);
+$subscription = $service->include(
+    SubscriptionIncludes::PRODUCT
+)->find($subscriptionId);
 
 $product = $subscription->product();
 
@@ -378,17 +412,17 @@ $type        = $product->type()->value;
 ### Tags
 
 ```php
-use \PlugAndPay\Sdk\Enum\SubscriptionIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
 
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 1;
-$subscription = $service
-    ->include(SubscriptionIncludes::TAGS)
-    ->find($subscriptionId);
+$subscription = $service->include(
+    SubscriptionIncludes::TAGS
+)->find($subscriptionId);
 
 $tags = $subscription->tags();
 ```
@@ -396,19 +430,20 @@ $tags = $subscription->tags();
 ### Trial
 
 ```php
-use \PlugAndPay\Sdk\Enum\SubscriptionIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Enum\SubscriptionIncludes;
 
 $client  = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 1;
-$subscription = $service
-    ->include(SubscriptionIncludes::TRIAL)
-    ->find($subscriptionId);
+$subscription = $service->include(
+    SubscriptionIncludes::TRIAL
+)->find($subscriptionId);
 
 $trial     = $subscription->trial();
+
 $startDate = $trial->endDate()->startDate;
 $endDate   = $trial->endDate()->format;
 $isActive  = $trial->isActive();

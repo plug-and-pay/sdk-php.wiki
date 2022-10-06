@@ -9,10 +9,10 @@ The OrderService->get() method can extract all Order models.
 The OrderService->include() method extracts model relation values.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 
-$client = new Client(self::KEY, self::URL);
+$client = new Client($token);
 $service = new OrderService($client);
 
 $orders = $service->include(
@@ -33,8 +33,8 @@ The OrderService->find() method can extract a single Order model.
 The OrderService->include() method extracts model relation values.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
 $service = new OrderService($client);
@@ -70,18 +70,18 @@ $updatedAt     = $order->updatedAt();
 The OrderService->create() method can store a single Order model to the Plug and Pay dashboard.
 
 ```php
-use \PlugAndPay\Sdk\Entity\Address;
-use \PlugAndPay\Sdk\Entity\Billing;
-use \PlugAndPay\Sdk\Entity\Comment;
-use \PlugAndPay\Sdk\Entity\Contact;
-use \PlugAndPay\Sdk\Entity\Item;
-use \PlugAndPay\Sdk\Entity\Order;
-use \PlugAndPay\Sdk\Entity\Payment;
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Enum\PaymentStatus;
-use \PlugAndPay\Sdk\Enum\TaxExempt;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Entity\Address;
+use PlugAndPay\Sdk\Entity\Billing;
+use PlugAndPay\Sdk\Entity\Comment;
+use PlugAndPay\Sdk\Entity\Contact;
+use PlugAndPay\Sdk\Entity\Item;
+use PlugAndPay\Sdk\Entity\Order;
+use PlugAndPay\Sdk\Entity\Payment;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Enum\PaymentStatus;
+use PlugAndPay\Sdk\Enum\TaxExempt;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 
 $client = new Client($token);
 $service = new OrderService($client);
@@ -95,44 +95,41 @@ $tax = (new Tax())
     ->setRate($taxRate);
 
 $payment = (new Payment)
-    ->setCustomerId('asdasd')
-    ->setMandateId('asdasdas')
+    ->setCustomerId('customer-id')
+    ->setMandateId('mandate-id')
     ->setMethod(PaymentMethod::APPLEPAY)
-    ->setOrderId(1)
     ->setPaidAt(new DateTimeImmutable('2022-01-01'))
     ->setProvider(PaymentProvider::MOLLIE)
     ->setStatus(PaymentStatus::PAID)
-    ->setTransactionId('123456-mollie')
+    ->setTransactionId('mollie-transaction-id')
     ->setType(PaymentType::MANUAL)
-    ->setUrl('https://www.cool-item.com');
+    ->setUrl('https://www.payment-url.com');
 
 $discount = (new Discount())
     ->setAmount(10)
-    ->setCode('123456-discount-code')
+    ->setCode('discount-code')
     ->setType(DiscountType::PROMOTION);
 
 $itemOne = (new Item())
-    ->setProductId(1)
     ->setAmount(100)
     ->setTotal(121)
     ->setDiscounts([$discount]);
 
 $itemTwo = (new Item())
-    ->setProductId(2)
     ->setAmount(242)
     ->setTotal(121)
     ->setDiscounts([$discount]);
 
 $contact = (new Contact())
-    ->setCompany('IMU')
+    ->setCompany('Plug&Pay')
     ->setEmail('testing@plugandpay.nl')
     ->setFirstName('test')
     ->setLastName('the tester')
-    ->setTelephone('06-81945028')
+    ->setTelephone('06-89754785')
     ->setWebsite('https://www.plugandpay.nl');
 
 $address = (new Address())
-    ->setCity('Amersfoort')
+    ->setCity('Test')
     ->setCountry(CountryCode::NL)
     ->setStreet('teststreet')
     ->setHouseNumber('230-1')
@@ -170,8 +167,7 @@ $order = (new Order)
         'fourth',
     ])
     ->setTaxExempt(TaxExempt::NONE)
-    ->setTaxes([$tax])
-    ->setCreatedAt(new DateTimeImmutable('2021'));
+    ->setTaxes([$tax]);
 
 $order = $service->include(
     OrderIncludes::BILLING,
@@ -191,14 +187,15 @@ $orderId = $order->id();
 The OrderService->update() method can update a single Order model to the Plug and Pay dashboard.
 
 ```php
-use \PlugAndPay\Sdk\Entity\Order;
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Entity\Order;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 
 $client = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 14;
 $order = $service->include(
     OrderIncludes::BILLING,
     OrderIncludes::COMMENTS,
@@ -207,30 +204,29 @@ $order = $service->include(
     OrderIncludes::PAYMENT,
     OrderIncludes::TAGS,
     OrderIncludes::TAXES,
-)->update(14, function (Order $order) {
+)->update($orderId, function (Order $order) {
     $order->setAmount(1000.00);
     $order->setTotal(1210.00);
+    $order->setFirst(false);
+    $order->setHidden(true);
+    $order->setMode(Mode::LIVE);
+    $order->setReference('reference-code');
+    $order->setTaxExempt(TaxExempt::REVERSE);
 
     // Billing Address
-    $order->billing()->address()->setCity('Utrecht');
+    $order->billing()->address()->setCity('Test');
     $order->billing()->address()->setCountry(CountryCode::AL);
-    $order->billing()->address()->setStreet('Sesamstraat');
-    $order->billing()->address()->setHouseNumber('123');
-    $order->billing()->address()->setZipcode('123');
+    $order->billing()->address()->setStreet('teststreet');
+    $order->billing()->address()->setHouseNumber('200-1');
+    $order->billing()->address()->setZipcode('1212DP');
 
     // Billing Contact
     $order->billing()->contact()->setCompany('New Company');
     $order->billing()->contact()->setEmail('new@plugandpay.nl');
     $order->billing()->contact()->setFirstName('First');
     $order->billing()->contact()->setLastName('Last');
-    $order->billing()->contact()->setTelephone('0612345678');
+    $order->billing()->contact()->setTelephone('06-12345678');
     $order->billing()->contact()->setWebsite('https://www.new-website.com');
-
-    $order->setFirst(false);
-    $order->setHidden(true);
-    $order->setMode(Mode::LIVE);
-    $order->setReference('new-reference-123');
-    $order->setTaxExempt(TaxExempt::REVERSE);
 });
 ```
 
@@ -243,21 +239,30 @@ Not found: NotFoundException exception is thrown
 Not authenticated: UnauthenticatedException exception is thrown
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
-$service->delete(12);
+$orderId = 12;
+$service->delete($orderId);
 ```
 
 ### Filter
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
-use \PlugAndPay\Sdk\Filters\OrderFilter;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Filters\OrderFilter;
+use PlugAndPay\Sdk\Enum\ContractType;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\Direction;
+use PlugAndPay\Sdk\Enum\InvoiceStatus;
+use PlugAndPay\Sdk\Enum\OrderMode;
+use PlugAndPay\Sdk\Enum\PaymentStatus;
+use PlugAndPay\Sdk\Enum\OrderSortType;
+use PlugAndPay\Sdk\Enum\OrderSource;
 
 $client  = new Client($token);
 $service = new OrderService($client);
@@ -267,31 +272,31 @@ $orders = $service->get(function(OrderFilter $filter) {
       ->affiliateId(1234)
       ->checkoutId(1234)
       ->contractId(1234)
-      ->contractType(\PlugAndPay\Sdk\Enum\ContractType::SUBSCRIPTION)
-      ->country(\PlugAndPay\Sdk\Enum\CountryCode::from('NL'))
-      ->direction(\PlugAndPay\Sdk\Enum\Direction::DESC)
-      ->discountCode('sale123')
-      ->email('maarten.veenstra@example.net')
+      ->contractType(ContractType::SUBSCRIPTION)
+      ->country(CountryCode::from('NL'))
+      ->direction(Direction::DESC)
+      ->discountCode('discount-code')
+      ->email('test@plugandpay.net')
       ->hasBump(true)
       ->hasTax(true)
-      ->invoiceStatus(\PlugAndPay\Sdk\Enum\InvoiceStatus::FINAL)
+      ->invoiceStatus(InvoiceStatus::FINAL)
       ->isDeleted(true)
       ->isFirst(true)
       ->isHidden(true)
       ->isUpsell(true)
       ->limit(1)
-      ->mode(\PlugAndPay\Sdk\Enum\OrderMode::LIVE)
+      ->mode(OrderMode::LIVE)
       ->page(2)
-      ->paymentStatus(\PlugAndPay\Sdk\Enum\PaymentStatus::PAID)
+      ->paymentStatus(PaymentStatus::PAID)
       ->productId(1234)
       ->productTag('color-blue')
-      ->query('Piet Niet')
-      ->sinceInvoiceDate(new DateTime())
-      ->sincePaidAt(new DateTime())
-      ->sort(\PlugAndPay\Sdk\Enum\OrderSortType::PAID_AT)
-      ->source(\PlugAndPay\Sdk\Enum\OrderSource::API)
-      ->untilInvoiceDate(new DateTime())
-      ->untilPaidAt(new DateTime());
+      ->query('Lorem Ipsum')
+      ->sinceInvoiceDate(new DateTimeImmutable())
+      ->sincePaidAt(new DateTimeImmutable())
+      ->sort(OrderSortType::PAID_AT)
+      ->source(OrderSource::API)
+      ->untilInvoiceDate(new DateTimeImmutable())
+      ->untilPaidAt(new DateTimeImmutable());
 });
 ```
 
@@ -301,13 +306,14 @@ By using the include method you can get more information. It is important that y
 need.
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $service
     ->include(
         OrderIncludes::BILLING,
@@ -318,22 +324,24 @@ $service
         OrderIncludes::TAGS,
         OrderIncludes::TAXES,
     )
-    ->find(1);
+    ->find($orderId);
 ```
 
 ### Billing
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::BILLING)
-    ->find(1);
+    ->include(OrderIncludes::BILLING)
+    ->find($orderId);
 
 $billing = $order->billing();
 
@@ -353,16 +361,18 @@ $zipcode     = $billing->address()->zipcode();
 ### Comments
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::COMMENTS)
-    ->find(1);
+    ->include(OrderIncludes::COMMENTS)
+    ->find($orderId);
 
 $comment = $order->comments()[0];
 
@@ -375,16 +385,18 @@ $value     = $comment->value();
 ### Discount
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::DISCOUNTS)
-    ->find(1);
+    ->include(OrderIncludes::DISCOUNTS)
+    ->find($orderId);
 
 $discount = $order->totalDiscounts()[0];
 // Or receive a discount from an item:
@@ -398,16 +410,18 @@ $type     = $discount->type()->value;
 ### Items
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::ITEMS)
-    ->find(1);
+    ->include(OrderIncludes::ITEMS)
+    ->find($orderId);
 
 $item = $order->items()[0];
 
@@ -425,16 +439,18 @@ $amountWithTax = $item->type()->value;
 ### Payment
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
-    ->include(\PlugAndPay\Sdk\Enum\OrderIncludes::PAYMENT)
-    ->find(1);
+    ->include(OrderIncludes::PAYMENT)
+    ->find($orderId);
 
 $payment = $order->payment();
 
@@ -453,16 +469,18 @@ $url           = $payment->url();
 ### Tags
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
     ->include(OrderIncludes::TAGS)
-    ->find(1);
+    ->find($orderId);
 
 $tags = $order->tags();
 ```
@@ -470,16 +488,17 @@ $tags = $order->tags();
 ### Taxes
 
 ```php
-use \PlugAndPay\Sdk\Enum\OrderIncludes;
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Enum\OrderIncludes;
 
 $client  = new Client($token);
 $service = new OrderService($client);
 
+$orderId = 1;
 $order = $service
     ->include(OrderIncludes::TAXES)
-    ->find(1);
+    ->find($orderId);
 
 // All taxes
 $tax = $order->taxes()[0];

@@ -4,31 +4,29 @@ For how to handle the exceptions correctly, see [Exceptions](https://github.com/
 
 ## Show
 
-The OrderService->findPayment() method can extract a single Order Payment model.
+The OrderPaymentService->find() method can extract a single Order Payment model.
 
 ```php
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderPaymentService;
 
-$client = new Client(self::KEY, self::URL);
-$service = new OrderService($client);
+$client = new Client($token);
+$service = new OrderPaymentService($client);
 
 $paymentId = 14;
-
-$payment = $service->findPayment($paymentId);
+$payment = $service->find($paymentId);
 ```
 
 ## Update
 
-The OrderService->updateOrderPayment() method can extract a single Order Payment model.
+The OrderPaymentService->update() method can extract a single Order Payment model.
 
 ```php
-$client = new Client(self::KEY, self::URL);
-$service = new OrderService($client);
+$client = new Client($token);
+$service = new OrderPaymentService($client);
 
 $paymentId = 14;
- 
-$payment = $service->updateOrderPayment($paymentId, function (Payment $orderPayment) {
+$payment = $service->update($paymentId, function (Payment $orderPayment) {
     $orderPayment->setStatus(PaymentStatus::OPEN);
 });
 ```
