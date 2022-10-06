@@ -2,7 +2,8 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Index 
+## Index
+
 The ProductService->get() method extracts all Product models.
 
 The ProductService->include() method extracts model relation values.
@@ -21,6 +22,7 @@ $products = $service->include(
 ```
 
 ## Show
+
 The ProductService->find() method extracts one Product models.
 
 The ProductService->include() method extracts model relation values.
@@ -37,17 +39,85 @@ $product = $service->include(
     ProductIncludes::TAX_RATES,
 )->find(1);
 ```
+
 ## Store
+
 The ProductService->create() method stores one Product model to the Plug and Pay dashboard.
 
 The ProductService->include() method extracts model relation values.
 
 ```php
+$client = new Client($token);
+$service = new ProductService($client);
 
+$stock = (new Stock())
+    ->setEnabled(true)
+    ->setHidden(false)
+    ->setValue(420);
 
+$taxRate = (new TaxRate())
+    ->setId(56);
+
+$pricingTax = (new PricingTax())
+    ->setRate($taxRate);
+
+$shipping = (new Shipping())
+    ->setAmount(100.00);
+
+$tierOne = (new PriceTier())
+    ->setAmount(100.00)
+    ->setQuantity(10);
+
+$tierTwo = (new PriceTier())
+    ->setAmount(10.00)
+    ->setQuantity(100);
+
+$priceRegular = (new PriceRegular())
+    ->setAmount(400.00);
+
+$priceFirst = (new PriceFirst())
+    ->setAmount(100.00);
+
+$priceOne = (new Price())
+    ->setFirst($priceFirst)
+    ->setRegular($priceRegular)
+    ->setInterval(Interval::QUARTERLY)
+    ->setSuggested(true)
+    ->setTiers([$tierOne, $tierTwo]);
+
+$priceTwo = (new Price())
+    ->setFirst($priceFirst)
+    ->setRegular($priceRegular)
+    ->setInterval(Interval::MONTHLY)
+    ->setSuggested(true)
+    ->setTiers([$tierOne, $tierTwo]);
+
+$productPricing = (new ProductPricing())
+    ->setTaxIncluded(true)
+    ->setPrices([$priceOne, $priceTwo])
+    ->setShipping($shipping)
+    ->setTax($pricingTax);
+
+$product = (new Product)
+    ->setDescription('lorem ipsum')
+    ->setLedger(99998)
+    ->setPhysical(true)
+    ->setPricing($productPricing)
+    ->setPublicTitle('Lorem Ipsum')
+    ->setSku('123-sku-sub')
+    ->setSlug('lorem-ipsum')
+    ->setStock($stock)
+    ->setTitle('Lorem Ipsum')
+    ->setType(ContractType::SUBSCRIPTION);
+
+$product = $service->include(
+    ProductIncludes::PRICING,
+    ProductIncludes::TAX_RATES,
+)->create($product);
 ```
 
 ## Index
+
 To load more information see [Extra Information](#extra-information).
 
 ```php
@@ -84,45 +154,6 @@ $products = $service->get(function(ProductFilter $filter) {
       ->type(\PlugAndPay\Sdk\Enum\ProductSortType::SUBSCRIPTION);
 });
 ```
-## Create Product
-When creating an product, to load more information see [Extra Information](#extra-information).
-
-```php
-use \PlugAndPay\Sdk\Entity\Product;
-use \PlugAndPay\Sdk\Service\Client;
-use \PlugAndPay\Sdk\Service\ProductService;
-
-$client  = new Client($token);
-$service = new ProductService($client);
-
-$product = (new Product())
-    ->setDescription('natoque penatibus et magnis dis parturient montes')
-    ->setPhysical(true)
-    ->setLedger(8001)
-    ->setPublicTitle('Penatibus')
-    ->setSku('70291520')
-    ->setSlug('natoque-penatibus')
-    ->setStock((new Stock())
-        ->setEnabled(true)
-        ->setHidden(false)
-        ->setValue(10)
-    )
-    ->setTitle('Lorem Ipsum')
-    ->setType(ProductType::ONE_OFF)
-    ->setPricing((new Pricing())
-        ->setShipping((new Shipping())
-            ->setAmount(10.50)
-        )
-        ->setTax((new PricingTax())
-            ->setRate((new TaxRate())
-                ->setId(1)
-            )
-        )
-    );
-
-$product = $service->create($product);
-$productId = $product->id();
-```
 
 ## Update product
 
@@ -152,6 +183,7 @@ try {
 ```
 
 ## Destroy product
+
 ```php
 use \PlugAndPay\Sdk\Service\Client;
 use \PlugAndPay\Sdk\Service\ProductService;
@@ -163,8 +195,11 @@ $productId = 12;
 
 $service->delete($productId);
 ```
+
 ## Extra Information
-By using the include method you can get more information. It is important that you only request the information you need.
+
+By using the include method you can get more information. It is important that you only request the information you
+need.
 
 ```php
 use \PlugAndPay\Sdk\Enum\ProductIncludes;
