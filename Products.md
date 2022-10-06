@@ -2,47 +2,49 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Show
-To load more information see [Extra Information](#extra-information).
+## Index 
+The ProductService->get() method extracts all Product models.
+
+The ProductService->include() method extracts model relation values.
 
 ```php
-$client = new Client(self::KEY, self::URL);
-$service = new ProductService($client);
-$product = (new Product())
-    ->setCreatedAt(new DateTimeImmutable())
-    ->setDeletedAt(new DateTimeImmutable())
-    ->setDescription('natoque penatibus et magnis dis parturient montes')
-    ->setPhysical(true)
-    ->setLedger(8001)
-    ->setPricing((new Pricing)
-        ->setTaxIncluded(true)
-        ->setShipping((new Shipping)
-            ->setAmount(100.00)
-        )
-        ->setTax((new PricingTax)
-            ->setRate((new TaxRate)
-                ->setId(1)
-                ->setPercentage(21)
-            )
-            ->setProfile((new TaxProfile)
-                ->setRates([12, 21, 36])
-            )
-        )
-    )
-    ->setPublicTitle('Penatibus')
-    ->setSku('70291520')
-    ->setSlug('natoque-penatibus')
-    ->setStock((new Stock())
-        ->setEnabled(true)
-        ->setHidden(false)
-        ->setValue(10)
-    )
-    ->setTitle('Lorem Ipsum')
-    ->setType(ProductType::ONE_OFF)
-    ->setUpdatedAt(new DateTimeImmutable());
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
 
-$product = $service->create($product);
-$productId = $product->id();
+$client = new Client($token);
+$service = new ProductService($client);
+
+$products = $service->include(
+    ProductIncludes::PRICING,
+    ProductIncludes::TAX_RATES,
+)->get();
+```
+
+## Show
+The ProductService->find() method extracts one Product models.
+
+The ProductService->include() method extracts model relation values.
+
+```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\ProductService;
+
+$client = new Client($token);
+$service = new ProductService($client);
+
+$product = $service->include(
+    ProductIncludes::PRICING,
+    ProductIncludes::TAX_RATES,
+)->find(1);
+```
+## Store
+The ProductService->create() method stores one Product model to the Plug and Pay dashboard.
+
+The ProductService->include() method extracts model relation values.
+
+```php
+
+
 ```
 
 ## Index

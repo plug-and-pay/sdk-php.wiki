@@ -9,6 +9,9 @@ The OrderService->get() method can extract all Order models.
 The OrderService->include() method extracts model relation values.
 
 ```php
+use \PlugAndPay\Sdk\Service\Client;
+use \PlugAndPay\Sdk\Service\OrderService;
+
 $client = new Client(self::KEY, self::URL);
 $service = new OrderService($client);
 
