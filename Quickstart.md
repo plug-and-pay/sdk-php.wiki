@@ -15,8 +15,6 @@ Plug&Pay.
 
 #### Plug&Pay Dashboard Connection
 
-Connect to the dashboard with our Client.
-
 ```php
 use PlugAndPay\Sdk\Service\Client;
 
@@ -48,7 +46,7 @@ $productId = 1;
 $product   = $productService->find($productId);
 ```
 
-#### Store Product
+#### Store product
 
 ```php
 use PlugAndPay\Sdk\Service\Client;
@@ -67,7 +65,7 @@ $product = $productService->create($product);
 $productId = $product->id();
 ```
 
-#### Update Product
+#### Update product
 
 ```php
 use PlugAndPay\Sdk\Service\Client;
@@ -84,6 +82,120 @@ $productService->update(
 );
 ```
 
+#### Delete product
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+
+$client         = new Client('your_access_token');
+$productService = new ProductService($client);
+
+$productId = 1;
+$productService->delete($productId);
+```
+
 ### Orders
+
+#### Get all orders
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+
+$client       = new Client('your_access_token');
+$orderService = new OrderService($client);
+
+$orders = $orderService->get();
+```
+
+#### Get one order
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+
+$client       = new Client('your_access_token');
+$orderService = new OrderService($client);
+
+$orderId = 1;
+$orders  = $orderService->find($orderId);
+```
+
+#### Store order
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Entity\Order;
+use PlugAndPay\Sdk\Entity\OrderBilling;
+use PlugAndPay\Sdk\Entity\Contact;
+use PlugAndPay\Sdk\Entity\Address;
+use PlugAndPay\Sdk\Entity\Payment;
+use PlugAndPay\Sdk\Entity\Item;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\PaymentType;
+
+$client       = new Client('your_access_token');
+$orderService = new OrderService($client);
+
+$item = (new Item)
+    ->setAmount(10.50)
+    ->setLabel('Label')
+    ->setTaxByRateId(56);
+
+$payment = (new Payment)
+    ->setType(PaymentType::MANUAL);
+
+$address = (new Address())
+    ->setCountry(CountryCode::NL);
+
+$contact = (new Contact())
+    ->setFirstName('First')
+    ->setLastName('Last')
+    ->setEmail('email@email.com');
+
+$billing = (new OrderBilling())
+    ->setContact($contact)
+    ->setAddress($address);
+
+$order = (new Order())
+    ->setBilling($billing)
+    ->setPayment($payment)
+    ->setItems([$item]);
+
+$order   = $orderService->create($order);
+$orderId = $order->id();
+```
+
+#### Update order
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Entity\Order;
+
+$client       = new Client('your_access_token');
+$orderService = new OrderService($client);
+
+$orderId = 1;
+$orderService->update(
+    $orderId,
+    fn(Order $order) => $order->setAmount(100)
+);
+```
+
+#### Delete order
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+
+$client       = new Client('your_access_token');
+$orderService = new OrderService($client);
+
+$orderId = 1;
+$orderService->delete($orderId);
+```
 
 ### Subscriptions
