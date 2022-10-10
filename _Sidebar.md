@@ -1,7 +1,11 @@
-## Index
+## Introduction
 * [Home](home)
 * [Quick start](quickstart)
 * [Mocking](Mocking)
 
-## Reference
+## References
 * [Orders](orders)
+* [Order Payments](orderpayment)
+* [Subscriptions](subscriptions)
+* [Products](products)
+* [Tax Rates](taxrates)
