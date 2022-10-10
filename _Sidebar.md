@@ -1,3 +1,3 @@
 # Index
 [Home](home)
-# Quickstart
+[Quick start](quickstart)
