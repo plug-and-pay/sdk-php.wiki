@@ -199,3 +199,118 @@ $orderService->delete($orderId);
 ```
 
 ### Subscriptions
+
+#### Get all subscriptions
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+
+$client              = new Client('your_access_token');
+$subscriptionService = new SubscriptionService($client);
+
+$subscriptions = $subscriptionService->get();
+```
+
+#### Get one subscription
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+
+$client              = new Client('your_access_token');
+$subscriptionService = new SubscriptionService($client);
+
+$subscriptionId = 1;
+$subscription   = $subscriptionService->find($subscriptionId);
+```
+
+#### Store subscription
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Entity\Subscription;
+use PlugAndPay\Sdk\Entity\SubscriptionBilling;
+use PlugAndPay\Sdk\Entity\Contact;
+use PlugAndPay\Sdk\Entity\Address;
+use PlugAndPay\Sdk\Entity\SubscriptionPaymentOptions;
+use PlugAndPay\Sdk\Entity\SubscriptionBillingSchedule;
+use PlugAndPay\Sdk\Entity\SubscriptionPricing;
+use PlugAndPay\Sdk\Entity\Tax;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\PaymentType;
+
+$client              = new Client('your_access_token');
+$subscriptionService = new SubscriptionService($client);
+
+$tax = (new Tax())
+    ->setAmount(10.00);
+
+$pricing = (new SubscriptionPricing())
+    ->setQuantity(10)
+    ->setTax($tax);
+
+$billingSchedule = (new SubscriptionBillingSchedule())
+    ->setInterval(Interval::MONTHLY)
+    ->setNextAt(new DateTimeImmutable());
+
+$paymentOptions = (new SubscriptionPaymentOptions())
+    ->setType(PaymentType::MANUAL);
+
+$address = (new Address())
+    ->setCountry(CountryCode::NL);
+
+$contact = (new Contact)
+    ->setFirstName('Last')
+    ->setLastName('Last')
+    ->setEmail('email@email.com');
+
+$billing = (new SubscriptionBilling())
+    ->setContact($contact)
+    ->setAddress($address)
+    ->setPaymentOptions($paymentOptions)
+    ->setSchedule($billingSchedule);
+
+$subscription = (new Subscription())
+    ->setBilling($billing)
+    ->setPricing($pricing)
+    ->setProductId(7);
+
+$subscription   = $subscriptionService->create($subscription);
+$subscriptionId = $subscription->id();
+```
+
+#### Update subscription
+
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Entity\Subscription;
+use PlugAndPay\Sdk\Enum\Mode;
+
+$client              = new Client('your_access_token');
+$subscriptionService = new SubscriptionService($client);
+
+$subscriptionId = 1;
+$subscriptionService->update(
+    $subscriptionId,
+    fn(Subscription $subscription) => $subscription->setMode(Mode::TEST)
+);
+```
+
+
+#### Delete subscription
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Entity\Subscription;
+
+$client              = new Client('your_access_token');
+$subscriptionService = new SubscriptionService($client);
+
+$subscriptionId = 1;
+$subscriptionService->delete($subscriptionId);
+```
