@@ -83,22 +83,26 @@ use PlugAndPay\Sdk\Entity\Contact;
 use PlugAndPay\Sdk\Entity\Item;
 use PlugAndPay\Sdk\Entity\Order;
 use PlugAndPay\Sdk\Entity\Payment;
+use PlugAndPay\Sdk\Entity\Tax;
+use PlugAndPay\Sdk\Entity\OrderBilling;
+use PlugAndPay\Sdk\Entity\Discount;
 use PlugAndPay\Sdk\Enum\OrderIncludes;
 use PlugAndPay\Sdk\Enum\PaymentStatus;
+use PlugAndPay\Sdk\Enum\PaymentProvider;
 use PlugAndPay\Sdk\Enum\TaxExempt;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\PaymentType;
+use PlugAndPay\Sdk\Enum\Source;
+use PlugAndPay\Sdk\Enum\Mode;
+use PlugAndPay\Sdk\Enum\PaymentMethod;
+use PlugAndPay\Sdk\Enum\DiscountType;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
 
 $client = new Client($token);
 $service = new OrderService($client);
 
-$taxRate = (new TaxRate)
-    ->setCountry(CountryCode::NL)
-    ->setPercentage(21);
-
-$tax = (new Tax())
-    ->setAmount(21)
-    ->setRate($taxRate);
+$tax = (new Tax())->setRateId(1);
 
 $payment = (new Payment)
     ->setCustomerId('customer-id')
@@ -116,15 +120,9 @@ $discount = (new Discount())
     ->setCode('discount-code')
     ->setType(DiscountType::PROMOTION);
 
-$itemOne = (new Item())
-    ->setAmount(100)
-    ->setTotal(121)
-    ->setDiscounts([$discount]);
+$itemOne = (new Item())->setProductId(1);
 
-$itemTwo = (new Item())
-    ->setAmount(242)
-    ->setTotal(121)
-    ->setDiscounts([$discount]);
+$itemTwo = (new Item())->setProductId(2);
 
 $contact = (new Contact())
     ->setCompany('Plug&Pay')
@@ -273,37 +271,37 @@ use PlugAndPay\Sdk\Enum\OrderSource;
 $client  = new Client($token);
 $service = new OrderService($client);
 
-$orders = $service->get(function(OrderFilter $filter) {
-    $filter
-      ->affiliateId(1234)
-      ->checkoutId(1234)
-      ->contractId(1234)
-      ->contractType(ContractType::SUBSCRIPTION)
-      ->country(CountryCode::from('NL'))
-      ->direction(Direction::DESC)
-      ->discountCode('discount-code')
-      ->email('test@plugandpay.net')
-      ->hasBump(true)
-      ->hasTax(true)
-      ->invoiceStatus(InvoiceStatus::FINAL)
-      ->isDeleted(true)
-      ->isFirst(true)
-      ->isHidden(true)
-      ->isUpsell(true)
-      ->limit(1)
-      ->mode(OrderMode::LIVE)
-      ->page(2)
-      ->paymentStatus(PaymentStatus::PAID)
-      ->productId(1234)
-      ->productTag('color-blue')
-      ->query('Lorem Ipsum')
-      ->sinceInvoiceDate(new DateTimeImmutable())
-      ->sincePaidAt(new DateTimeImmutable())
-      ->sort(OrderSortType::PAID_AT)
-      ->source(OrderSource::API)
-      ->untilInvoiceDate(new DateTimeImmutable())
-      ->untilPaidAt(new DateTimeImmutable());
-});
+$orders = $service->get(
+    (new OrderFilter)
+        ->affiliateId(1234)
+        ->checkoutId(1234)
+        ->contractId(1234)
+        ->contractType(ContractType::SUBSCRIPTION)
+        ->country(CountryCode::from('NL'))
+        ->direction(Direction::DESC)
+        ->discountCode('discount-code')
+        ->email('test@plugandpay.net')
+        ->hasBump(true)
+        ->hasTax(true)
+        ->invoiceStatus(InvoiceStatus::FINAL)
+        ->isDeleted(true)
+        ->isFirst(true)
+        ->isHidden(true)
+        ->isUpsell(true)
+        ->limit(1)
+        ->mode(Mode::LIVE)
+        ->page(2)
+        ->paymentStatus(PaymentStatus::PAID)
+        ->productId(1234)
+        ->productTag('color-blue')
+        ->query('Lorem Ipsum')
+        ->sinceInvoiceDate(new DateTimeImmutable())
+        ->sincePaidAt(new DateTimeImmutable())
+        ->sort(OrderSortType::PAID_AT)
+        ->source(Source::API)
+        ->untilInvoiceDate(new DateTimeImmutable())
+        ->untilPaidAt(new DateTimeImmutable())
+);
 ```
 
 ## Extra Information

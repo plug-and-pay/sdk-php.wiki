@@ -273,7 +273,6 @@ $service->delete($subscriptionId);
 
 ## Filter
 
-
 ```php
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\SubscriptionService;
@@ -285,30 +284,29 @@ use PlugAndPay\Sdk\Enum\SubscriptionStatus;
 use PlugAndPay\Sdk\Enum\ContractType;
 
 $client  = new Client($token);
-$service = new OrderService($client);
+$service = new SubscriptionFilter($client);
 
-$orders = $service->get(function(OrderFilter $filter) {
-    $filter
-      ->affiliateId(1234)
-      ->billingScheduleInterval(Interval::MONTHLY)
-      ->billingScheduleLatestAt(new DateTimeImmutable('2022-01-01'))
-      ->billingScheduleNextAt(new DateTimeImmutable('2022-01-01'))
-      ->country(CountryCode::NL)
-      ->hasOrders(true)
-      ->isTrial(true)
-      ->limit(10)
-      ->mode(Mode::TEST)
-      ->page(1)
-      ->productId(1)
-      ->isFirst(true)
-      ->query('Lorem ipsum')
-      ->sinceCreatedAt(new DateTimeImmutable('2022-01-01'))
-      ->status(SubscriptionStatus::ACTIVE)
-      ->tag(['lorem'])
-      ->type(ContractType::INSTALLMENTS)
-      ->untilCreatedAt(new DateTimeImmutable('2022-01-01'))
-      ->parameters(['lorem'])
-});
+$subscriptions = $service->get(
+    (new SubscriptionFilter)
+        ->affiliateId(1234)
+        ->billingScheduleInterval(Interval::MONTHLY)
+        ->billingScheduleLatestAt(new DateTimeImmutable('2022-01-01'))
+        ->billingScheduleNextAt(new DateTimeImmutable('2022-01-01'))
+        ->country(CountryCode::NL)
+        ->hasOrders(true)
+        ->isTrial(true)
+        ->limit(10)
+        ->mode(Mode::TEST)
+        ->page(1)
+        ->productId(1)
+        ->isFirst(true)
+        ->query('Lorem ipsum')
+        ->sinceCreatedAt(new DateTimeImmutable('2022-01-01'))
+        ->status(SubscriptionStatus::ACTIVE)
+        ->tag(['lorem'])
+        ->type(ContractType::INSTALLMENTS)
+        ->untilCreatedAt(new DateTimeImmutable('2022-01-01'))
+);
 ```
 
 ## Extra Information

@@ -139,51 +139,6 @@ $product = $service->include(
 )->create($product);
 ```
 
-## Index
-
-To load more information see [Extra Information](#extra-information).
-
-```php
-use PlugAndPay\Sdk\Service\Client;
-use PlugAndPay\Sdk\Service\ProductService;
-use PlugAndPay\Sdk\Enum\ProductIncludes;
-
-$client  = new Client($token);
-$service = new ProductService($client);
-
-$products = $service->include(
-    ProductIncludes::PRICING,
-    ProductIncludes::TAX_RATES
-)->get();
-```
-
-### Filter
-
-```php
-use PlugAndPay\Sdk\Service\Client;
-use PlugAndPay\Sdk\Service\ProductService;
-use PlugAndPay\Sdk\Filters\ProductFilter;
-use PlugAndPay\Sdk\Enum\Direction;
-use PlugAndPay\Sdk\Enum\ProductSortType;
-use PlugAndPay\Sdk\Enum\ContractType;
-
-$client  = new Client($token);
-$service = new ProductService($client);
-
-$products = $service->get(function (ProductFilter $filter) {
-    $filter
-        ->direction(Direction::ASC)
-        ->hasLimitedStock(1)
-        ->isDeleted(1)
-        ->limit(10)
-        ->page(1)
-        ->q('Lorem')
-        ->sort(ProductSortType::ACTIVE_SUBSCRIPTIONS)
-        ->tag(['blue', 'book'])
-        ->type(ContractType::SUBSCRIPTION);
-});
-```
-
 ## Update product
 
 ```php
@@ -223,6 +178,39 @@ $service = new ProductService($client);
 
 $productId = 12;
 $service->delete($productId);
+```
+
+## Filter
+
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\ProductService;
+use PlugAndPay\Sdk\Filters\ProductFilter;
+use PlugAndPay\Sdk\Enum\Interval;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\Mode;
+use PlugAndPay\Sdk\Enum\SubscriptionStatus;
+use PlugAndPay\Sdk\Enum\ContractType;
+use PlugAndPay\Sdk\Enum\Direction;
+use PlugAndPay\Sdk\Enum\ProductSortType;
+use PlugAndPay\Sdk\Enum\ContractType;
+
+$client  = new Client($token);
+$service = new ProductFilter($client);
+
+$subscriptions = $service->get(
+    (new ProductFilter())
+        ->direction(Direction::ASC)
+        ->hasLimitedStock(true)
+        ->isDeleted(false)
+        ->limit(10)
+        ->page(1)
+        ->query('Lorem')
+        ->sort(ProductSortType::ACTIVE_SUBSCRIPTIONS)
+        ->tag(['first'])
+        ->type(ContractType::INSTALLMENTS)
+);
 ```
 
 ## Extra Information
