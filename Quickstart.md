@@ -238,6 +238,7 @@ use PlugAndPay\Sdk\Entity\SubscriptionPaymentOptions;
 use PlugAndPay\Sdk\Entity\SubscriptionBillingSchedule;
 use PlugAndPay\Sdk\Entity\SubscriptionPricing;
 use PlugAndPay\Sdk\Entity\Tax;
+use PlugAndPay\Sdk\Enum\Interval;
 use PlugAndPay\Sdk\Enum\CountryCode;
 use PlugAndPay\Sdk\Enum\PaymentType;
 
@@ -253,7 +254,7 @@ $pricing = (new SubscriptionPricing())
 
 $billingSchedule = (new SubscriptionBillingSchedule())
     ->setInterval(Interval::MONTHLY)
-    ->setNextAt(new DateTimeImmutable());
+    ->setNextAt(new \DateTimeImmutable());
 
 $paymentOptions = (new SubscriptionPaymentOptions())
     ->setType(PaymentType::MANUAL);
@@ -261,7 +262,7 @@ $paymentOptions = (new SubscriptionPaymentOptions())
 $address = (new Address())
     ->setCountry(CountryCode::NL);
 
-$contact = (new Contact)
+$contact = (new Contact())
     ->setFirstName('Last')
     ->setLastName('Last')
     ->setEmail('email@email.com');
