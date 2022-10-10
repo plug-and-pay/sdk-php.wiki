@@ -11,15 +11,15 @@ Plug&Pay.
 * Click on "Add new API key"
 * Enter a name for your API key
 
-### Products
-
-#### Plug&Pay Dashboard Connection
-
+### Plug&Pay Dashboard Connection
+For more information about the client go to: [Home](https://github.com/plug-and-pay/sdk-php/wiki).
 ```php
 use PlugAndPay\Sdk\Service\Client;
 
 $client = new Client('your_access_token');
 ```
+
+### Products
 
 #### Get all products
 
