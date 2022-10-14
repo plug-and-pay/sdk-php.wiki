@@ -182,6 +182,7 @@ The OrderService->update() method can update a single Order model to the Plug an
 ```php
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\SubscriptionService;
+use PlugAndPay\Sdk\Entity\Subscription;
 use PlugAndPay\Sdk\Enum\Mode;
 use PlugAndPay\Sdk\Enum\SubscriptionStatus;
 use PlugAndPay\Sdk\Enum\Source;
@@ -204,51 +205,58 @@ $subscription = $service->update($subscriptionId, function (Subscription $subscr
     $subscription->setSource(Source::API);
 
     // Pricing
-    $subscription->pricing()->setAmount(100.00);
-    $subscription->pricing()->setQuantity(10);
-    $subscription->pricing()->tax()->setAmount(100);
-    $subscription->pricing()->tax()->rate()->setId(10);
+    $subscription->pricing()
+        ->setAmount(100.00)
+        ->setQuantity(10)
+        ->tax()
+            ->setAmount(100)
+            ->rate()->setId(10);
 
     // Product
     $subscription->product()->setId(6);
 
     // Billing address
-    $subscription->billing()->address()->setCity('lorem');
-    $subscription->billing()->address()->setCountry(CountryCode::BE);
-    $subscription->billing()->address()->setStreet('testing');
-    $subscription->billing()->address()->setHouseNumber('230-1');
-    $subscription->billing()->address()->setZipcode('1212DD');
+    $subscription->billing()->address()
+        ->setCity('lorem')
+        ->setCountry(CountryCode::BE)
+        ->setStreet('testing')
+        ->setHouseNumber('230-1')
+        ->setZipcode('1212DD');
 
     // Billing contact
-    $subscription->billing()->contact()->setCompany('test');
-    $subscription->billing()->contact()->setEmail('test@test.com');
-    $subscription->billing()->contact()->setFirstName('First');
-    $subscription->billing()->contact()->setLastName('Name');
-    $subscription->billing()->contact()->setTelephone('03464646146');
-    $subscription->billing()->contact()->setWebsite('test.com');
+    $subscription->billing()->contact()
+        ->setCompany('test')
+        ->setEmail('test@test.com')
+        ->setFirstName('First')
+        ->setLastName('Name')
+        ->setTelephone('03464646146')
+        ->setWebsite('test.com');
 
     // Billing schedule
-    $subscription->billing()->schedule()->setInterval(Interval::MONTHLY);
-    $subscription->billing()->schedule()->setLast(12);
-    $subscription->billing()->schedule()->setLastAt(new DateTimeImmutable('2022-01-01'));
-    $subscription->billing()->schedule()->setLatest(1);
-    $subscription->billing()->schedule()->setLatestAt(new DateTimeImmutable('2022-02-01'));
-    $subscription->billing()->schedule()->setNext(1);
-    $subscription->billing()->schedule()->setNextAt(new DateTimeImmutable());
-    $subscription->billing()->schedule()->setRemaining(54);
+    $subscription->billing()->schedule()
+        ->setInterval(Interval::MONTHLY)
+        ->setLast(12)
+        ->setLastAt(new DateTimeImmutable('2022-01-01'))
+        ->setLatest(1)
+        ->setLatestAt(new DateTimeImmutable('2022-02-01'))
+        ->setNext(1)
+        ->setNextAt(new DateTimeImmutable())
+        ->setRemaining(54);
 
     // Billing payment options
-    $subscription->billing()->paymentOptions()->setCustomerId('asdasd');
-    $subscription->billing()->paymentOptions()->setProvider(PaymentProvider::MOLLIE);
-    $subscription->billing()->paymentOptions()->setTransactionId(12345);
-    $subscription->billing()->paymentOptions()->setType(PaymentType::MANDATE);
-    $subscription->billing()->paymentOptions()->setIban('NL18RABO0123459876');
-    $subscription->billing()->paymentOptions()->setName('Test the Tester');
+    $subscription->billing()->paymentOptions()
+        ->setCustomerId('asdasd')
+        ->setProvider(PaymentProvider::MOLLIE)
+        ->setTransactionId(12345)
+        ->setType(PaymentType::MANDATE)
+        ->setIban('NL18RABO0123459876')
+        ->setName('Test the Tester');
 
     // Trial
-    $subscription->trial()->setEndDate(new DateTimeImmutable('2022-12-01'));
-    $subscription->trial()->setIsActive(true);
-    $subscription->trial()->setEndDate(new DateTimeImmutable('2022-01-01'));
+    $subscription->trial()
+        ->setEndDate(new DateTimeImmutable('2022-12-01'))
+        ->setIsActive(true)
+        ->setEndDate(new DateTimeImmutable('2022-01-01'));
 });
 ```
 
