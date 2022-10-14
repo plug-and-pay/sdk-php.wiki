@@ -5,11 +5,11 @@
 We need a token to be able to connect to the Plug&Pay dashboard. To create a token navigate to the admin dashboard of
 Plug&Pay.
 
-* Click on "Settings" in the sidebar.
-* Click on "Developers" In the tab "Integrations".
-* Sign the "Developer Agreement".
-* Click on "Add new API key"
-* Enter a name for your API key
+1. Click on "Settings" in the sidebar
+1. Click on "Developers" In the tab "Integrations"
+1. Sign the "Developer Agreement"
+1. Click on "Add new API key"
+1. Enter a name for your API key
 
 ### Plug&Pay Dashboard Connection
 For more information about the client go to: [Home](https://github.com/plug-and-pay/sdk-php/wiki).
