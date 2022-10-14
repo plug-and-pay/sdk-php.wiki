@@ -2,7 +2,7 @@
 
 ### Guzzle Client
 
-Your test should always mock external services. For performance reasons, rate limit and for stability of your tests.
+For performance reasons, rate limit and for stability of your tests, your test should mock external services.
 Below you see an example where we mock the request of deleting an order. It is up to you which response you want to
 which request.
 
