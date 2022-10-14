@@ -6,17 +6,15 @@ For how to handle the exceptions correctly, see [Exceptions](https://github.com/
 
 The TaxRateService->get() method can extract all TaxRate models.
 
-The TaxRateService->include() method extracts model relation values.
-
 ```php
+use PlugAndPay\Sdk\Enum\TaxRateIncludes;
+use PlugAndPay\Sdk\Filters\TaxRateFilter;
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\TaxRateService;
-use PlugAndPay\Sdk\Enum\TaxRateIncludes;
 
-$client = new Client($token);
+$client  = new Client($token);
 $service = new TaxRateService($client);
 
-$taxRates = $service->include(
-    TaxRateIncludes::COUNTRY,
-)->get();
+$filter   = (new TaxRateFilter())->country(CountryCode::NL);
+$taxRates = $service->include()->get($filter);
 ```

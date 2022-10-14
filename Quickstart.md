@@ -127,6 +127,7 @@ $orders  = $orderService->find($orderId);
 ```php
 use PlugAndPay\Sdk\Service\Client;
 use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Service\TaxRateService;
 use PlugAndPay\Sdk\Entity\Order;
 use PlugAndPay\Sdk\Entity\OrderBilling;
 use PlugAndPay\Sdk\Entity\Contact;
@@ -135,14 +136,19 @@ use PlugAndPay\Sdk\Entity\Payment;
 use PlugAndPay\Sdk\Entity\Item;
 use PlugAndPay\Sdk\Enum\CountryCode;
 use PlugAndPay\Sdk\Enum\PaymentType;
+use PlugAndPay\Sdk\Filters\TaxRateFilter;
 
 $client       = new Client('your_access_token');
 $orderService = new OrderService($client);
+$taxService   = new TaxRateService($client);
+
+$taxFilter = (new TaxRateFilter())->country(CountryCode::NL);
+$taxRates = $taxService->get($taxFilter);
 
 $item = (new Item)
     ->setAmount(10.50)
     ->setLabel('Label')
-    ->setTaxByRateId(56);
+    ->setTaxByRateId($taxRates[0]->id());
 
 $payment = (new Payment)
     ->setType(PaymentType::MANUAL);

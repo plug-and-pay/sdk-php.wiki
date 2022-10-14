@@ -218,19 +218,21 @@ $order = $service->include(
     $order->setTaxExempt(TaxExempt::REVERSE);
 
     // Billing Address
-    $order->billing()->address()->setCity('Test');
-    $order->billing()->address()->setCountry(CountryCode::AL);
-    $order->billing()->address()->setStreet('teststreet');
-    $order->billing()->address()->setHouseNumber('200-1');
-    $order->billing()->address()->setZipcode('1212DP');
+    $order->billing()->address()
+        ->setCity('Test')
+        ->setCountry(CountryCode::AL)
+        ->setStreet('teststreet')
+        ->setHouseNumber('200-1')
+        ->setZipcode('1212DP');
 
     // Billing Contact
-    $order->billing()->contact()->setCompany('New Company');
-    $order->billing()->contact()->setEmail('new@plugandpay.nl');
-    $order->billing()->contact()->setFirstName('First');
-    $order->billing()->contact()->setLastName('Last');
-    $order->billing()->contact()->setTelephone('06-12345678');
-    $order->billing()->contact()->setWebsite('https://www.new-website.com');
+    $order->billing()->contact()
+        ->setCompany('New Company')
+        ->setEmail('new@plugandpay.nl')
+        ->setFirstName('First')
+        ->setLastName('Last')
+        ->setTelephone('06-12345678')
+        ->setWebsite('https://www.new-website.com');
 });
 ```
 
