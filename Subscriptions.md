@@ -2,7 +2,7 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Index
+## Index Subscription
 
 The SubscriptionService->get() method can extract all Order models.
 
@@ -25,7 +25,7 @@ $subscriptions = $service->include(
 )->get();
 ```
 
-## Show
+## Show Subscription
 
 The OrderService->find() method can extract a single Order model.
 
@@ -63,7 +63,7 @@ $tags        = $subscription->tags();
 $trial       = $subscription->trial();
 ```
 
-## Store
+## Store Subscription
 
 The SubscriptionService->create() method can store a single Order model to the Plug and Pay dashboard.
 
@@ -175,7 +175,7 @@ $subscription = $service->include(
 $subscriptionId = $subscription->id();
 ```
 
-## Update
+## Update Subscription
 
 The OrderService->update() method can update a single Order model to the Plug and Pay dashboard.
 
@@ -260,7 +260,7 @@ $subscription = $service->update($subscriptionId, function (Subscription $subscr
 });
 ```
 
-## Destroy Order
+## Destroy Subscription
 
 The OrderService->delete() method can delete a single Order model from the Plug and Pay dashboard.
 
@@ -351,7 +351,7 @@ $client  = new Client($token);
 $service = new SubscriptionService($client);
 
 $subscriptionId = 1;
-$subscription = $service=->include(
+$subscription = $service->include(
     SubscriptionIncludes::BILLING
 )->find($subscriptionId);
 

@@ -2,7 +2,7 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Index
+## Index Products
 
 The ProductService->get() method extracts all Product models.
 
@@ -22,7 +22,7 @@ $products = $service->include(
 )->get();
 ```
 
-## Show
+## Show Products
 
 The ProductService->find() method extracts one Product models.
 
@@ -43,7 +43,7 @@ $product = $service->include(
 )->find($productId);
 ```
 
-## Store
+## Store Products
 
 The ProductService->create() method stores one Product model to the Plug and Pay dashboard.
 

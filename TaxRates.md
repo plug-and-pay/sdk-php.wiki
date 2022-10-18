@@ -2,7 +2,7 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Index
+## Index Tax Rates
 
 The TaxRateService->get() method can extract all TaxRate models.
 

@@ -2,7 +2,7 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Show
+## Show Order Payment
 
 The OrderPaymentService->find() method can extract a single Order Payment model.
 
@@ -17,7 +17,7 @@ $paymentId = 14;
 $payment = $service->find($paymentId);
 ```
 
-## Update
+## Update Order Payment
 
 The OrderPaymentService->update() method can extract a single Order Payment model.
 

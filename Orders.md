@@ -2,7 +2,7 @@
 
 For how to handle the exceptions correctly, see [Exceptions](https://github.com/plug-and-pay/sdk-php/wiki#exceptions).
 
-## Index
+## Index Order
 
 The OrderService->get() method can extract all Order models.
 
@@ -27,7 +27,7 @@ $orders = $service->include(
 )->get();
 ```
 
-## Show
+## Show Order
 
 The OrderService->find() method can extract a single Order model.
 
@@ -61,7 +61,6 @@ $invoiceNumber = $order->invoiceNumber();
 $invoiceStatus = $order->invoiceStatus()->value;
 $isFirst       = $order->isFirst();
 $isHidden      = $order->isHidden();
-$taxExempt     = $order->taxExempt()->value;
 $mode          = $order->mode()->value;
 $reference     = $order->reference();
 $source        = $order->source()->value;
@@ -129,6 +128,7 @@ $contact = (new Contact())
     ->setEmail('testing@plugandpay.nl')
     ->setFirstName('test')
     ->setLastName('the tester')
+    ->setTaxExempt(TaxExempt::REVERSE)
     ->setTelephone('06-89754785')
     ->setWebsite('https://www.plugandpay.nl');
 
@@ -170,7 +170,6 @@ $order = (new Order)
         'third',
         'fourth',
     ])
-    ->setTaxExempt(TaxExempt::NONE)
     ->setTaxes([$tax]);
 
 $order = $service->include(
@@ -215,7 +214,6 @@ $order = $service->include(
     $order->setHidden(true);
     $order->setMode(Mode::LIVE);
     $order->setReference('reference-code');
-    $order->setTaxExempt(TaxExempt::REVERSE);
 
     // Billing Address
     $order->billing()->address()
