@@ -27,6 +27,57 @@ $orders = $service->include(
 )->get();
 ```
 
+### Filter
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\OrderService;
+use PlugAndPay\Sdk\Filters\OrderFilter;
+use PlugAndPay\Sdk\Enum\ContractType;
+use PlugAndPay\Sdk\Enum\CountryCode;
+use PlugAndPay\Sdk\Enum\Direction;
+use PlugAndPay\Sdk\Enum\InvoiceStatus;
+use PlugAndPay\Sdk\Enum\OrderMode;
+use PlugAndPay\Sdk\Enum\PaymentStatus;
+use PlugAndPay\Sdk\Enum\OrderSortType;
+use PlugAndPay\Sdk\Enum\OrderSource;
+
+$client  = new Client($token);
+$service = new OrderService($client);
+
+$orders = $service->get(
+    (new OrderFilter)
+        ->affiliateId(1234)
+        ->checkoutId(1234)
+        ->contractId(1234)
+        ->contractType(ContractType::SUBSCRIPTION)
+        ->country(CountryCode::from('NL'))
+        ->direction(Direction::DESC)
+        ->discountCode('discount-code')
+        ->email('test@plugandpay.net')
+        ->hasBump(true)
+        ->hasTax(true)
+        ->invoiceStatus(InvoiceStatus::FINAL)
+        ->isDeleted(true)
+        ->isFirst(true)
+        ->isHidden(true)
+        ->isUpsell(true)
+        ->limit(1)
+        ->mode(Mode::LIVE)
+        ->page(2)
+        ->paymentStatus(PaymentStatus::PAID)
+        ->productId(1234)
+        ->productTag('color-blue')
+        ->query('Lorem Ipsum')
+        ->sinceInvoiceDate(new DateTimeImmutable())
+        ->sincePaidAt(new DateTimeImmutable())
+        ->sort(OrderSortType::PAID_AT)
+        ->source(Source::API)
+        ->untilInvoiceDate(new DateTimeImmutable())
+        ->untilPaidAt(new DateTimeImmutable())
+);
+```
+
 ## Show Order
 
 The OrderService->find() method can extract a single Order model.
@@ -251,57 +302,6 @@ $service = new OrderService($client);
 
 $orderId = 12;
 $service->delete($orderId);
-```
-
-### Filter
-
-```php
-use PlugAndPay\Sdk\Service\Client;
-use PlugAndPay\Sdk\Service\OrderService;
-use PlugAndPay\Sdk\Filters\OrderFilter;
-use PlugAndPay\Sdk\Enum\ContractType;
-use PlugAndPay\Sdk\Enum\CountryCode;
-use PlugAndPay\Sdk\Enum\Direction;
-use PlugAndPay\Sdk\Enum\InvoiceStatus;
-use PlugAndPay\Sdk\Enum\OrderMode;
-use PlugAndPay\Sdk\Enum\PaymentStatus;
-use PlugAndPay\Sdk\Enum\OrderSortType;
-use PlugAndPay\Sdk\Enum\OrderSource;
-
-$client  = new Client($token);
-$service = new OrderService($client);
-
-$orders = $service->get(
-    (new OrderFilter)
-        ->affiliateId(1234)
-        ->checkoutId(1234)
-        ->contractId(1234)
-        ->contractType(ContractType::SUBSCRIPTION)
-        ->country(CountryCode::from('NL'))
-        ->direction(Direction::DESC)
-        ->discountCode('discount-code')
-        ->email('test@plugandpay.net')
-        ->hasBump(true)
-        ->hasTax(true)
-        ->invoiceStatus(InvoiceStatus::FINAL)
-        ->isDeleted(true)
-        ->isFirst(true)
-        ->isHidden(true)
-        ->isUpsell(true)
-        ->limit(1)
-        ->mode(Mode::LIVE)
-        ->page(2)
-        ->paymentStatus(PaymentStatus::PAID)
-        ->productId(1234)
-        ->productTag('color-blue')
-        ->query('Lorem Ipsum')
-        ->sinceInvoiceDate(new DateTimeImmutable())
-        ->sincePaidAt(new DateTimeImmutable())
-        ->sort(OrderSortType::PAID_AT)
-        ->source(Source::API)
-        ->untilInvoiceDate(new DateTimeImmutable())
-        ->untilPaidAt(new DateTimeImmutable())
-);
 ```
 
 ## Extra Information
