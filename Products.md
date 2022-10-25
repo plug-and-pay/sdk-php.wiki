@@ -22,7 +22,7 @@ $products = $service->include(
 )->get();
 ```
 
-## Filter
+## Filters
 
 
 ```php
