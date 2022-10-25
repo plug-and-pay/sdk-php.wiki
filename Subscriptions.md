@@ -25,7 +25,7 @@ $subscriptions = $service->include(
 )->get();
 ```
 
-## Filter
+## Filters
 
 ```php
 use PlugAndPay\Sdk\Service\Client;
