@@ -46,7 +46,7 @@ $client  = new Client($token);
 $service = new OrderService($client);
 
 $orders = $service->get(
-    (new OrderFilter)
+    (new OrderFilter())
         ->affiliateId(1234)
         ->checkoutId(1234)
         ->contractId(1234)
