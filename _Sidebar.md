@@ -9,3 +9,4 @@
 * [Subscriptions](subscriptions)
 * [Products](products)
 * [Tax Rates](taxrates)
+* [Checkouts](checkouts)
