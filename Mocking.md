@@ -45,6 +45,10 @@ Before you can use this, the autoloader needs to be aware of your mock classes. 
   },
 ```
 
+Or feel free to copy and paste the mock classes into your own repository.
+
+#### Some examples example:
+
 ```php
 use PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowMockClient;
 use PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderDestroyMockClient;
@@ -57,7 +61,7 @@ $client = new OrderDestroyMockClient(Response::HTTP_NO_CONTENT, []);
 // ...
 ```
 
-By using the methods on the client you can get additional responses:
+By using some methods on the client you can get additional responses:
 
 ```php
 use PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowMockClient;
