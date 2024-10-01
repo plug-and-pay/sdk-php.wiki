@@ -36,6 +36,15 @@ $service = new OrderService($client);
 
 The SDK uses predefined responses in the tests. Feel free to use that instead of mocking the Guzzle Client.
 
+Before you can use this, the autoloader needs to be aware of your mock classes. Add the following to your composer.json:
+```json
+"autoload-dev": {
+    "psr-4": {
+      "PlugAndPay\\Sdk\\Tests\\": "./vendor/plug-and-pay/sdk-php/Tests/"
+    }
+  },
+```
+
 ```php
 use PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderShowMockClient;
 use PlugAndPay\Sdk\Tests\Feature\Order\Mock\OrderDestroyMockClient;
