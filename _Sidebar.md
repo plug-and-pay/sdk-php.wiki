@@ -10,3 +10,4 @@
 * [Products](products)
 * [Tax Rates](taxrates)
 * [Checkouts](checkouts)
+* [Memberships Setting](membershipssetting)
