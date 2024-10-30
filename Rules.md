@@ -87,3 +87,18 @@ $service = new RuleService($client);
 $id = 1;
 $service->delete($id);
 ```
+
+## Delete Many
+
+The RuleService->deleteMany() method deletes multiple Rule models.
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\RuleService;
+  
+$client = new Client($token);
+$service = new RuleService($client);
+
+$ids = [1, 2, 3];
+$service->deleteMany($ids);
+```
