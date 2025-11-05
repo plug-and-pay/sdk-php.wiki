@@ -11,4 +11,4 @@
 * [Tax Rates](taxrates)
 * [Checkouts](checkouts)
 * [Rules](rules)
-* [Affiliate Seller](affiliate_seller)
+* [Affiliate Seller](Affiliate-Seller)
