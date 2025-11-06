@@ -4,9 +4,9 @@ For how to handle the exceptions correctly, see [Exceptions](https://github.com/
 
 ## Index Affiliate Seller
 
-The AffiliateSellerService->get() method can extract all Affiliate Seller models.
+The `new AffiliateSellerService($client)->get()` method can extract all Affiliate Seller models.
 
-The AffiliateSellerService->include() method extracts model relation values.
+The `new AffiliateSellerService($client)->include()` method extracts model relation values.
 
 ```php
 use PlugAndPay\Sdk\Service\Client;
@@ -22,6 +22,7 @@ $sellers = $service->include(
     AffiliateSellerIncludes::PROFILE,
     AffiliateSellerIncludes::STATISTICS,
     AffiliateSellerIncludes::PAYOUT_OPTIONS,
+    AffiliateSellerIncludes::PAYOUT_METHODS,
 )->get();
 ```
 
@@ -72,6 +73,7 @@ $seller = $service->include(
     AffiliateSellerIncludes::PROFILE,
     AffiliateSellerIncludes::STATISTICS,
     AffiliateSellerIncludes::PAYOUT_OPTIONS,
+    AffiliateSellerIncludes::PAYOUT_METHODS,
 )->find($sellerId);
 
 $id            = $seller->id();
@@ -102,6 +104,7 @@ $service->include(
     AffiliateSellerIncludes::PROFILE,
     AffiliateSellerIncludes::STATISTICS,
     AffiliateSellerIncludes::PAYOUT_OPTIONS,
+    AffiliateSellerIncludes::PAYOUT_METHODS,
 )->find($sellerId);
 ```
 
@@ -190,8 +193,6 @@ $seller = $service->include(
 )->find($sellerId);
 
 $statistics = $seller->statistics();
-
-// Statistics uses dynamic fields based on API response
 ```
 
 ### Payout Options
@@ -210,6 +211,30 @@ $seller = $service->include(
 )->find($sellerId);
 
 $payoutOptions = $seller->payoutOptions();
+```
 
-// Payout Options uses dynamic fields based on API response
+### Payout Methods
+
+```php
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\AffiliateSellerService;
+use PlugAndPay\Sdk\Enum\AffiliateSellerIncludes;
+
+$client  = new Client($token);
+$service = new AffiliateSellerService($client);
+
+$sellerId = 1;
+$seller = $service->include(
+    AffiliateSellerIncludes::PAYOUT_METHODS
+)->find($sellerId);
+
+$payoutMethods = $seller->payoutMethods();
+
+foreach ($payoutMethods as $payoutMethod) {
+    $id        = $payoutMethod->id();
+    $method    = $payoutMethod->method();
+    $settings  = $payoutMethod->settings();
+    $createdAt = $payoutMethod->createdAt();
+    $updatedAt = $payoutMethod->updatedAt();
+}
 ```
