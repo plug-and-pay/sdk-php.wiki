@@ -1,5 +1,3 @@
-If you find something missing, please open an issue or reach out to us on our [Discord](https://discord.gg/PHuj4gnPX7) channel.
-
 ## Introduction
 * [Home](home)
 * [Quick start](quickstart)
@@ -14,3 +12,5 @@ If you find something missing, please open an issue or reach out to us on our [D
 * [Checkouts](checkouts)
 * [Rules](rules)
 * [Affiliate Seller](Affiliate-Seller)
+
+If you find something missing, please open an issue or reach out to us on our [Discord](https://discord.gg/PHuj4gnPX7) channel.
