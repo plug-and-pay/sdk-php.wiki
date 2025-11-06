@@ -4,9 +4,7 @@ For how to handle the exceptions correctly, see [Exceptions](https://github.com/
 
 ## Index Affiliate Seller
 
-The `new AffiliateSellerService($client)->get()` method can extract all Affiliate Seller models.
-
-The `new AffiliateSellerService($client)->include()` method extracts model relation values.
+The `new AffiliateSellerService($client)->get()` method can extract all Affiliate Seller models. The `new AffiliateSellerService($client)->find(123)` method can extract one specific Affiliate Seller model. With the `new AffiliateSellerService($client)->include()` method you can extract model relation values.
 
 ```php
 use PlugAndPay\Sdk\Service\Client;
