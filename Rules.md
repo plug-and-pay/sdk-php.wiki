@@ -16,6 +16,34 @@ $service = new RuleService($client);
 $rules = $service->get();
 ```
 
+## Filters
+
+The RuleService->get() method accepts a RuleFilter to narrow the result set.
+
+```php
+use PlugAndPay\Sdk\Enum\RuleGroupType;
+use PlugAndPay\Sdk\Filters\RuleFilter;
+use PlugAndPay\Sdk\Service\Client;
+use PlugAndPay\Sdk\Service\RuleService;
+
+$client = new Client($token);
+$service = new RuleService($client);
+
+$rules = $service->get(
+    (new RuleFilter())
+        ->actionType(['add_huddle_levels', 'remove_huddle_levels'])
+        ->checkoutId(1)
+        ->driver('huddle')
+        ->formId(1)
+        ->group(RuleGroupType::PRODUCT)
+        ->productId(1)
+        ->upsellId(1)
+);
+```
+
+The actionType() filter takes one or more action types and returns the rules performing any of them, so the add
+and remove rules of one integration come back in a single call.
+
 ## Show
 
 The RuleService->find() method extracts one Rule model.
